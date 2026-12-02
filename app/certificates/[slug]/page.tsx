@@ -1,18 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { certificates } from "@/data/certificates";
 
-import { Button } from "@/components/ui/button";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 
 interface CertificatePageProps {
   params: Promise<{
@@ -55,206 +46,94 @@ export default async function CertificatePage({
   }
 
   return (
-    <div className="space-y-10 py-6 p-10">
-      {/* Breadcrumb */}
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink
-              render={<Link href="/">Home</Link>}
-            />
-          </BreadcrumbItem>
-
-          <BreadcrumbSeparator />
-
-          <BreadcrumbItem>
-            <BreadcrumbLink
-              render={
-                <Link href="/#certificates">
-                  Certificates
-                </Link>
-              }
-            />
-          </BreadcrumbItem>
-
-          <BreadcrumbSeparator />
-
-          <BreadcrumbItem>
-            <BreadcrumbPage>{certificate.name}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-
-      {/* Certificate Overview */}
-      <section
-        className="
-          grid
-          gap-8
-          lg:grid-cols-[320px_1fr]
-          lg:items-start
-        "
+    <main className="mx-auto max-w-3xl px-6 py-16 lg:py-24">
+      <Link
+        href="/#certificates"
+        className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground"
       >
-        {/* Certificate Image */}
-        <div
-          className="
-            overflow-hidden
-            rounded-2xl
-            border
-            border-border
-            bg-card
-          "
+        <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
+        Back
+      </Link>
+
+      {/* Overview */}
+      <header className="mt-12">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          {certificate.issuer} · {certificate.date}
+        </p>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground lg:text-4xl">
+          {certificate.name}
+        </h1>
+        <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
+          {certificate.description}
+        </p>
+        <a
+          href={certificate.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link-underline group mt-6 inline-flex items-center gap-1 pb-0.5 font-mono text-xs uppercase tracking-[0.15em] text-foreground"
         >
-          <Image
-            src={certificate.image}
-            alt={certificate.name}
-            width={800}
-            height={600}
-            className="h-auto w-full"
-          />
-        </div>
+          View credential
+          <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+      </header>
 
-        {/* Certificate Details */}
-        <div className="space-y-6">
-          {/* Title */}
-          <div className="space-y-2">
-            <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
-              {certificate.name}
-            </h1>
+      <div className="mt-12 overflow-hidden rounded-lg border border-border">
+        <Image
+          src={certificate.image}
+          alt={`${certificate.name} certificate`}
+          width={1200}
+          height={900}
+          className="h-auto w-full"
+        />
+      </div>
 
-            <p className="text-sm text-muted-foreground">
-              {certificate.issuer} · {certificate.date}
-            </p>
-          </div>
-
-          {/* Description */}
-          <div className="space-y-2">
-            <h2 className="text-lg font-semibold">
-              About This Certificate
-            </h2>
-
-            <p className="max-w-2xl text-sm leading-7 text-muted-foreground">
-              {certificate.description}
-            </p>
-          </div>
-
-          {/* Skills */}
-          <div className="space-y-3">
-            <h2 className="text-lg font-semibold">
-              What I Learned
-            </h2>
-
-            <div className="flex flex-wrap gap-2">
-              {certificate.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="
-                    rounded-lg
-                    border
-                    border-border
-                    bg-card
-                    px-3
-                    py-1.5
-                    text-sm
-                    text-muted-foreground
-                  "
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Credential */}
-          <Link
-            href={certificate.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex"
-          >
-            <Button>
-              View Credential
-              <ExternalLink className="ml-2 h-4 w-4" />
-            </Button>
-          </Link>
-        </div>
+      {/* Skills */}
+      <section className="mt-16">
+        <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          What I learned
+        </h2>
+        <p className="font-mono text-sm text-foreground">
+          {certificate.skills.join(" · ")}
+        </p>
       </section>
 
       {/* Projects */}
-      <section className="space-y-5">
-        <div className="space-y-1">
-          <h2 className="text-xl font-semibold">
-            Projects
-          </h2>
-
-          <p className="text-sm text-muted-foreground">
-            Projects completed while earning this certification.
-          </p>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
+      <section className="mt-16">
+        <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          Projects
+        </h2>
+        <ul className="border-b border-border">
           {certificate.projects.map((project) => (
-            <div
+            <li
               key={project.name}
-              className="
-                flex
-                flex-col
-                rounded-2xl
-                border
-                border-border
-                bg-card
-                p-5
-                transition-colors
-                duration-300
-                hover:border-brand
-              "
+              className="border-t border-border py-5"
             >
-              <div className="space-y-2">
-                <h3 className="font-semibold">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="font-medium text-foreground">
                   {project.name}
                 </h3>
-
-                <p className="text-sm leading-6 text-muted-foreground">
-                  {project.description}
-                </p>
-              </div>
-
-              {/* Technologies */}
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="
-                      rounded-lg
-                      bg-muted
-                      px-2.5
-                      py-1
-                      text-xs
-                      text-muted-foreground
-                    "
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.name}`}
+                    className="text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    {technology}
-                  </span>
-                ))}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                )}
               </div>
-
-              {/* Project Link */}
-              {project.link && (
-                <Link
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex"
-                >
-                  <Button variant="outline" size="sm">
-                    View Project
-                    <ExternalLink className="ml-2 h-3.5 w-3.5" />
-                  </Button>
-                </Link>
-              )}
-            </div>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                {project.description}
+              </p>
+              <p className="mt-2 font-mono text-xs text-muted-foreground/80">
+                {project.technologies.join(" · ")}
+              </p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
-    </div>
+    </main>
   );
 }
