@@ -52,3 +52,12 @@ export function revealDelay(index: number, step = 0.08) {
     },
   } as const;
 }
+
+/** Word-in-a-mask rise: the parent clips, the word slides up into view. */
+export const maskReveal: Variants = {
+  hidden: { y: "110%" },
+  visible: {
+    y: "0%",
+    transition: { duration: 0.8, ease: EASE_EXPO },
+  },
+};
