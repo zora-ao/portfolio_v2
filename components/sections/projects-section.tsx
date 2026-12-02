@@ -1,58 +1,48 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 
-import { revealDelay } from "@/lib/animations";
-
-import { projects } from "@/data/projects";
-import { Project } from "@/types/project";
-
-import ProjectCard from "@/components/project-card";
+import { Reveal, SectionHeading } from "@/components/motion/reveal";
+import ProjectRow from "@/components/projects/project-row";
+import CursorPreview from "@/components/projects/cursor-preview";
 import ImagePreviewDialog from "@/components/image-preview-dialog";
 
+import { projects } from "@/data/projects";
+import type { Project } from "@/types/project";
+
 export default function ProjectsSection() {
-  const [selected, setSelected] =
-    useState<Project | null>(null);
+  const [hovered, setHovered] = useState<Project | null>(null);
+  const [selected, setSelected] = useState<Project | null>(null);
 
   return (
-    <>
-      <div className="space-y-8 py-6 pb-20">
-        {/* Section Header */}
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold">
-            Projects
-          </h1>
+    <section id="projects" className="scroll-mt-24 py-16 lg:py-24">
+      <SectionHeading index="02" title="Projects" />
 
-          <p className="text-sm text-muted-foreground">
-            A collection of projects I have built.
-          </p>
-        </div>
-
-        {/* Projects */}
-        <div className="grid gap-6 sm:grid-cols-2">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              {...revealDelay(index)}
-              className="h-full"
-            >
-              <ProjectCard
-                project={project}
-                onPreview={setSelected}
-              />
-            </motion.div>
-          ))}
-        </div>
+      <div className="border-b border-border">
+        {projects.map((project, index) => (
+          <Reveal key={project.title} delay={index * 0.08}>
+            <ProjectRow
+              project={project}
+              index={index}
+              dimmed={hovered !== null && hovered !== project}
+              onHover={setHovered}
+              onSelect={(p) => {
+                setHovered(null);
+                setSelected(p);
+              }}
+            />
+          </Reveal>
+        ))}
       </div>
 
-      {/* Image Preview */}
+      <CursorPreview project={hovered} />
+
       <ImagePreviewDialog
         image={selected?.image ?? null}
         title={selected?.title}
         category={selected?.category}
         onClose={() => setSelected(null)}
       />
-    </>
+    </section>
   );
 }
