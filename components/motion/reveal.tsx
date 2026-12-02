@@ -6,21 +6,33 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { EASE_EXPO, maskReveal } from "@/lib/animations";
 
-/** Fades content up once, the first time it scrolls into view. */
+/**
+ * Fades content up once, the first time it scrolls into view.
+ * Pass `mount` for content that never scrolls (the sticky sidebar),
+ * so it plays on load instead of waiting for an in-view trigger.
+ */
 export function Reveal({
   children,
   delay = 0,
   className,
+  mount = false,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
+  mount?: boolean;
 }) {
+  const shown = { opacity: 1, y: 0 };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
+      {...(mount
+        ? { animate: shown }
+        : {
+            whileInView: shown,
+            viewport: { once: true, margin: "-10% 0px" },
+          })}
       transition={{ duration: 0.6, delay, ease: EASE_EXPO }}
       className={className}
     >

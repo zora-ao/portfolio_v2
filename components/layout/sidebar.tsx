@@ -16,7 +16,7 @@ export default function Sidebar() {
   return (
     <aside className="flex flex-col justify-between gap-12 pt-20 pb-8 lg:sticky lg:top-0 lg:h-screen lg:py-24">
       <div>
-        <Reveal>
+        <Reveal mount>
           <div className="relative h-14 w-14 overflow-hidden rounded-full bg-muted">
             <Image
               src={profile.avatar}
@@ -36,28 +36,28 @@ export default function Sidebar() {
           className="mt-8 block text-4xl font-semibold tracking-tight text-foreground lg:text-5xl"
         />
 
-        <Reveal delay={0.35}>
+        <Reveal mount delay={0.35}>
           <p className="mt-3 text-lg text-foreground/90">{profile.role}</p>
         </Reveal>
 
-        <Reveal delay={0.45}>
+        <Reveal mount delay={0.45}>
           <p className="mt-4 max-w-xs leading-relaxed text-muted-foreground">
             {profile.bio}
           </p>
         </Reveal>
 
-        <Reveal delay={0.55}>
+        <Reveal mount delay={0.55}>
           <p className="mt-4 max-w-xs text-xs italic text-muted-foreground/80">
             &ldquo;{profile.quote.text}&rdquo; &mdash; {profile.quote.author}
           </p>
         </Reveal>
 
-        <Reveal delay={0.65} className="mt-16 hidden lg:block">
+        <Reveal mount delay={0.65} className="mt-16 hidden lg:block">
           <SectionNav active={active} />
         </Reveal>
       </div>
 
-      <Reveal delay={0.75}>
+      <Reveal mount delay={0.75}>
         <div className="flex items-center gap-5">
           {socials.map(({ label, href, icon: Icon }) => (
             <a

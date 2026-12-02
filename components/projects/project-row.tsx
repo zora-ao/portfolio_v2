@@ -15,6 +15,12 @@ interface ProjectRowProps {
   onSelect: (project: Project) => void;
 }
 
+/**
+ * The title is the real <button>; its ::after overlay stretches over the
+ * whole row so the row stays clickable, while the description stays
+ * readable to screen readers and the external link stays a sibling
+ * (never nested inside an interactive element).
+ */
 export default function ProjectRow({
   project,
   index,
@@ -26,22 +32,14 @@ export default function ProjectRow({
 
   return (
     <motion.div
-      role="button"
-      tabIndex={0}
-      aria-label={`Preview ${project.title}`}
-      onClick={() => onSelect(project)}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onSelect(project);
-        }
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") onHover(project);
       }}
-      onMouseEnter={() => onHover(project)}
-      onMouseLeave={() => onHover(null)}
+      onPointerLeave={() => onHover(null)}
       initial="rest"
       whileHover="hover"
       className={cn(
-        "group grid cursor-pointer grid-cols-[2.5rem_1fr_auto] gap-x-4 border-t border-border py-7 transition-opacity duration-300",
+        "group relative grid grid-cols-[2.5rem_1fr_auto] gap-x-4 border-t border-border py-7 transition-opacity duration-300",
         dimmed && "opacity-40"
       )}
     >
@@ -56,7 +54,14 @@ export default function ProjectRow({
           className="flex flex-wrap items-baseline gap-x-3 gap-y-1"
         >
           <h3 className="text-xl font-medium text-foreground transition-colors duration-300 group-hover:text-brand">
-            {project.title}
+            <button
+              type="button"
+              onClick={() => onSelect(project)}
+              aria-label={`Preview ${project.title} screenshot`}
+              className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring"
+            >
+              {project.title}
+            </button>
           </h3>
           <span className="font-mono text-xs text-muted-foreground">
             {project.category}
@@ -77,10 +82,9 @@ export default function ProjectRow({
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Open ${project.title}`}
-          onClick={(event) => event.stopPropagation()}
-          onKeyDown={(event) => event.stopPropagation()}
-          className="h-fit rounded-full p-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          aria-label={`Open ${project.title} on ${project.live ? "the web" : "GitHub"}`}
+          onClick={() => onHover(null)}
+          className="relative z-10 h-fit rounded-full p-1.5 text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>

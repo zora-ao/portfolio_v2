@@ -59,7 +59,7 @@ export default function ContactForm() {
         <Input
           placeholder="Your Name"
           {...form.register("name")}
-          className="rounded-none border-0 border-b border-border bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
+          className="rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
         />
 
         {form.formState.errors.name && (
@@ -74,7 +74,7 @@ export default function ContactForm() {
           type="email"
           placeholder="Your Email"
           {...form.register("email")}
-          className="rounded-none border-0 border-b border-border bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
+          className="rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
         />
 
         {form.formState.errors.email && (
@@ -89,7 +89,7 @@ export default function ContactForm() {
           rows={6}
           placeholder="Your Message..."
           {...form.register("message")}
-          className="rounded-none border-0 border-b border-border bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
+          className="rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
         />
 
         {form.formState.errors.message && (
