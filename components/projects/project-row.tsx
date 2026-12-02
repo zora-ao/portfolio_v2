@@ -9,7 +9,6 @@ import type { Project } from "@/types/project";
 
 interface ProjectRowProps {
   project: Project;
-  index: number;
   dimmed: boolean;
   onHover: (project: Project | null) => void;
   onSelect: (project: Project) => void;
@@ -23,7 +22,6 @@ interface ProjectRowProps {
  */
 export default function ProjectRow({
   project,
-  index,
   dimmed,
   onHover,
   onSelect,
@@ -39,21 +37,17 @@ export default function ProjectRow({
       initial="rest"
       whileHover="hover"
       className={cn(
-        "group relative grid grid-cols-[2.5rem_1fr_auto] gap-x-4 border-t border-border py-7 transition-opacity duration-300",
+        "group relative grid grid-cols-[1fr_auto] gap-x-6 border-t border-border py-8 transition-opacity duration-300",
         dimmed && "opacity-40"
       )}
     >
-      <span className="pt-1.5 font-mono text-xs text-muted-foreground">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-
       <div className="min-w-0">
         <motion.div
           variants={{ rest: { x: 0 }, hover: { x: 6 } }}
           transition={{ duration: 0.4, ease: EASE_EXPO }}
           className="flex flex-wrap items-baseline gap-x-3 gap-y-1"
         >
-          <h3 className="text-xl font-medium text-foreground transition-colors duration-300 group-hover:text-brand">
+          <h3 className="text-2xl font-semibold tracking-tight text-foreground">
             <button
               type="button"
               onClick={() => onSelect(project)}
@@ -63,7 +57,7 @@ export default function ProjectRow({
               {project.title}
             </button>
           </h3>
-          <span className="font-mono text-xs text-muted-foreground">
+          <span className="text-sm text-muted-foreground">
             {project.category}
           </span>
         </motion.div>
@@ -72,9 +66,14 @@ export default function ProjectRow({
           {project.description}
         </p>
 
-        <p className="mt-3 font-mono text-xs text-muted-foreground/80">
-          {project.tech.map((tech) => tech.name).join(" · ")}
-        </p>
+        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
+          {project.tech.map(({ name, icon: Icon }) => (
+            <li key={name} className="flex items-center gap-1.5">
+              <Icon size={13} aria-hidden />
+              {name}
+            </li>
+          ))}
+        </ul>
       </div>
 
       {href ? (

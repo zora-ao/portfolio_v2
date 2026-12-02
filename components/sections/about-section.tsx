@@ -1,18 +1,9 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-import { Reveal, SectionHeading } from "@/components/motion/reveal";
-import {
-  revealDelay,
-  staggerChild,
-  staggerContainer,
-} from "@/lib/animations";
+import { SectionHeading } from "@/components/motion/reveal";
 import { aboutParagraphs, skills, stats, timeline } from "@/data/profile";
 
-function SubLabel({ children }: { children: string }) {
+function SubHeading({ children }: { children: string }) {
   return (
-    <h3 className="mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+    <h3 className="mb-6 text-base font-semibold text-foreground">
       {children}
     </h3>
   );
@@ -21,80 +12,70 @@ function SubLabel({ children }: { children: string }) {
 export default function AboutSection() {
   return (
     <section id="about" className="scroll-mt-24 py-16 lg:py-24">
-      <SectionHeading index="01" title="About" />
+      <SectionHeading title="About" />
 
-      <div className="space-y-5">
+      <div className="max-w-[62ch] space-y-5">
         {aboutParagraphs.map((paragraph, index) => (
-          <Reveal key={index} delay={index * 0.08}>
-            <p className="text-base leading-relaxed text-muted-foreground lg:text-lg">
-              {paragraph}
-            </p>
-          </Reveal>
+          <p
+            key={index}
+            className="text-base leading-relaxed text-muted-foreground lg:text-lg"
+          >
+            {paragraph}
+          </p>
         ))}
       </div>
 
       {/* Stats */}
-      <Reveal delay={0.1}>
-        <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-6">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-mono text-3xl text-foreground">
-                {stat.value}
-              </dd>
-              <dd className="mt-1 text-xs text-muted-foreground">
-                {stat.label}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Reveal>
+      <dl className="mt-14 grid grid-cols-3 gap-6 border-y border-border py-8">
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col-reverse">
+            <dt className="mt-2 text-sm text-muted-foreground">
+              {stat.label}
+            </dt>
+            <dd className="text-4xl font-bold tracking-tight text-foreground tabular-nums">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-      {/* Timeline */}
-      <div className="mt-20">
-        <SubLabel>Experience</SubLabel>
+      {/* Timeline: a real sequence, so years lead each row */}
+      <div className="mt-16">
+        <SubHeading>Experience</SubHeading>
         <ol>
-          {timeline.map((item, index) => (
-            <motion.li
+          {timeline.map((item) => (
+            <li
               key={`${item.year}-${item.title}`}
-              {...revealDelay(index, 0.06)}
-              className="group flex gap-6 border-t border-border py-5"
+              className="grid grid-cols-[5rem_1fr] gap-6 border-t border-border py-5"
             >
-                <span className="w-16 shrink-0 pt-0.5 font-mono text-xs text-muted-foreground transition-colors group-hover:text-brand">
-                  {item.year}
-                </span>
-                <div>
-                  <p className="font-medium text-foreground">{item.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
-                </div>
-            </motion.li>
+              <span className="pt-0.5 text-sm text-muted-foreground tabular-nums">
+                {item.year}
+              </span>
+              <div>
+                <p className="font-medium text-foreground">{item.title}</p>
+                <p className="mt-1 max-w-[56ch] text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              </div>
+            </li>
           ))}
         </ol>
       </div>
 
       {/* Stack */}
-      <div className="mt-20">
-        <SubLabel>Stack</SubLabel>
-        <motion.ul
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-10% 0px" }}
-          className="flex flex-wrap gap-x-6 gap-y-4"
-        >
+      <div className="mt-16">
+        <SubHeading>Stack</SubHeading>
+        <ul className="flex flex-wrap gap-x-6 gap-y-4">
           {skills.map(({ name, icon: Icon }) => (
-            <motion.li
+            <li
               key={name}
-              variants={staggerChild}
               className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <Icon size={14} className="shrink-0" />
               {name}
-            </motion.li>
+            </li>
           ))}
-        </motion.ul>
+        </ul>
       </div>
     </section>
   );

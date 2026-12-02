@@ -3,14 +3,12 @@
 @import "shadcn/tailwind.css";
 
 /* ============================================
-   DESIGN SYSTEM — monochrome, single cyan accent, dark-first
+   DESIGN SYSTEM — pure black & white, dark-first
    --------------------------------------------
-   Rules for phase-2 component migration:
-   - Accent / active states .... brand utilities (never hardcode violet or zinc)
-   - Default hairline .......... `border-border`
-   - Emphasis border (cards/nav)  `border-strong`
-   - Surfaces .................. `bg-card text-card-foreground`
-   - Radius: button/input `rounded-lg`, card `rounded-2xl`, pill `rounded-full`
+   - Ink and paper only: #000 / #fff, one grey for secondary text,
+     one hairline grey. No accent colour.
+   - One typeface (Schibsted Grotesk). No mono, no all-caps labels.
+   - Hierarchy comes from size, weight and space, not decoration.
    ============================================ */
 
 @custom-variant dark (&:is(.dark *));
@@ -38,9 +36,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
+  --font-sans: var(--font-grotesk);
+  --font-heading: var(--font-grotesk);
 
   /* Brand (cyan) */
   --color-brand: var(--brand);
@@ -106,62 +103,56 @@
 :root {
   color-scheme: light;
 
-  --background: oklch(0.985 0 0);
-  --foreground: oklch(0.16 0 0);
+  --background: #ffffff;
+  --foreground: #000000;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #000000;
+  --muted: #f2f2f2;
+  --muted-foreground: #6b6b6b;
+  --accent: #f2f2f2;
+  --accent-foreground: #000000;
 
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --destructive: #000000;
 
-  --secondary: oklch(0.96 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
+  --border: #e6e6e6;
+  --border-strong: #b3b3b3;
+  --input: #b3b3b3;
+  --ring: #000000;
 
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.48 0 0);
+  /* No accent colour: the old brand tokens resolve to plain ink so any
+     remaining utility (dialog, focus) stays black & white. */
+  --brand-300: #000000;
+  --brand-400: #000000;
+  --brand-500: #000000;
+  --brand-600: #000000;
+  --brand: #000000;
+  --brand-foreground: #ffffff;
+  --brand-muted: #f2f2f2;
 
-  --accent: oklch(0.96 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --chart-1: #000000;
+  --chart-2: #6b6b6b;
+  --chart-3: #6b6b6b;
+  --chart-4: #6b6b6b;
+  --chart-5: #6b6b6b;
 
-  --destructive: oklch(0.577 0.245 27.325);
+  --radius: 0.5rem;
 
-  --border: oklch(0 0 0 / 9%);
-  --border-strong: oklch(0.75 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.6 0.14 200);
-
-  /* Cyan brand — light */
-  --brand-300: oklch(0.82 0.1 200);
-  --brand-400: oklch(0.72 0.13 200);
-  --brand-500: oklch(0.64 0.14 200);
-  --brand-600: oklch(0.55 0.14 200);
-  --brand: var(--brand-600);
-  --brand-foreground: oklch(0.985 0 0);
-  --brand-muted: oklch(0.95 0.03 200);
-
-  --chart-1: oklch(0.6 0.14 200);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-
-  --radius: 0.625rem;
-
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-
-  --sidebar-primary: oklch(0.55 0.14 200);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-
-  --sidebar-accent: oklch(0.95 0.03 200);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.6 0.14 200);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #000000;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f2f2f2;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #e6e6e6;
+  --sidebar-ring: #000000;
 }
 
 /* ============================================
@@ -174,61 +165,56 @@
 .dark {
   color-scheme: dark;
 
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.96 0 0);
+  --background: #000000;
+  --foreground: #ffffff;
 
-  --card: oklch(0.19 0 0);
-  --card-foreground: oklch(0.985 0 0);
+  --card: #000000;
+  --card-foreground: #ffffff;
+  --popover: #000000;
+  --popover-foreground: #ffffff;
 
-  --popover: oklch(0.21 0.012 240);
-  --popover-foreground: oklch(0.985 0 0);
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #141414;
+  --secondary-foreground: #ffffff;
+  --muted: #141414;
+  --muted-foreground: #8f8f8f;
+  --accent: #141414;
+  --accent-foreground: #ffffff;
 
-  /* Fixed contrast: light button, dark text (was 0.3/0.205 — unreadable) */
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.17 0.015 240);
+  --destructive: #ffffff;
 
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
+  --border: #222222;
+  --border-strong: #4d4d4d;
+  --input: #4d4d4d;
+  --ring: #ffffff;
 
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.62 0 0);
+  /* No accent colour: the old brand tokens resolve to plain ink so any
+     remaining utility (dialog, focus) stays black & white. */
+  --brand-300: #ffffff;
+  --brand-400: #ffffff;
+  --brand-500: #ffffff;
+  --brand-600: #ffffff;
+  --brand: #ffffff;
+  --brand-foreground: #000000;
+  --brand-muted: #141414;
 
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --chart-1: #ffffff;
+  --chart-2: #8f8f8f;
+  --chart-3: #8f8f8f;
+  --chart-4: #8f8f8f;
+  --chart-5: #8f8f8f;
 
-  --destructive: oklch(0.704 0.191 22.216);
+  --radius: 0.5rem;
 
-  --border: oklch(1 0 0 / 9%);
-  --border-strong: oklch(1 0 0 / 22%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.78 0.13 200);
-
-  /* Cyan brand — dark (brightened for dark bg) */
-  --brand-300: oklch(0.88 0.1 200);
-  --brand-400: oklch(0.8 0.13 200);
-  --brand-500: oklch(0.72 0.14 200);
-  --brand-600: oklch(0.64 0.14 200);
-  --brand: var(--brand-400);
-  --brand-foreground: oklch(0.16 0.03 200);
-  --brand-muted: oklch(0.24 0.05 200);
-
-  --chart-1: oklch(0.8 0.13 200);
-  --chart-2: oklch(0.65 0.1 200);
-  --chart-3: oklch(0.5 0.08 200);
-  --chart-4: oklch(0.4 0.06 200);
-  --chart-5: oklch(0.32 0.05 200);
-
-  --sidebar: oklch(0.18 0.012 240);
-  --sidebar-foreground: oklch(0.985 0 0);
-
-  --sidebar-primary: oklch(0.72 0.14 200);
-  --sidebar-primary-foreground: oklch(0.16 0.03 200);
-
-  --sidebar-accent: oklch(0.24 0.05 200);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.78 0.13 200);
+  --sidebar: #000000;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #141414;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #222222;
+  --sidebar-ring: #ffffff;
 }
 
 /* Card surfaces are token-driven via the `variant` prop in
@@ -257,7 +243,8 @@
   }
 
   ::selection {
-    background: color-mix(in oklch, var(--brand) 30%, transparent);
+    background: var(--foreground);
+    color: var(--background);
   }
 
   :focus-visible {
@@ -286,117 +273,6 @@
   background-size: 100% 1px;
 }
 
-/* Decorative robot.
-   It rests in the bottom-right corner and is draggable; releasing it
-   flies back home (animated in FlyingRobot). The slow tilt keeps it
-   alive at rest, and the propeller motion comes from the GIF itself. */
-.flying-robot {
-  --robot-size: 80px;
-}
-
-.robot-gif {
-  width: var(--robot-size);
-  height: auto;
-  animation: robot-tilt 12s ease-in-out -3s infinite alternate;
-}
-
-@keyframes robot-tilt {
-  from {
-    transform: rotate(-6deg);
-  }
-  to {
-    transform: rotate(6deg);
-  }
-}
-
-/* Click / drag target. `touch-action: none` lets touch drags move the
-   robot instead of scrolling the page. */
-.robot-hit {
-  appearance: none;
-  position: relative;
-  display: block;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: grab;
-  touch-action: none;
-  scale: 1;
-  transition: scale 0.2s ease;
-}
-
-.robot-hit[data-dragging="true"] {
-  cursor: grabbing;
-  scale: 1.06;
-}
-
-/* Freeze the tilt while the speech bubble is open. */
-.robot-hit[data-paused="true"] .robot-gif {
-  animation-play-state: paused !important;
-}
-
-/* Speech bubble, anchored to the robot's top-right so it never spills
-   off the right edge of the viewport. */
-.robot-bubble {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  z-index: 1;
-  width: max-content;
-  max-width: 16rem;
-  margin-bottom: 0.6rem;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  background: var(--popover);
-  color: var(--popover-foreground);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-  box-shadow: 0 10px 30px oklch(0 0 0 / 0.28);
-  scale: 0.9;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.18s ease,
-    scale 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.robot-bubble[data-open="true"] {
-  opacity: 1;
-  scale: 1;
-}
-
-/* When it has had enough of being yanked around. */
-.robot-bubble[data-mood="angry"] {
-  color: var(--destructive);
-  border-color: color-mix(in oklch, var(--destructive) 45%, var(--border));
-}
-
-.robot-bubble[data-mood="angry"]::after {
-  border-color: color-mix(in oklch, var(--destructive) 45%, var(--border));
-}
-
-.robot-bubble::after {
-  content: "";
-  position: absolute;
-  right: 2.75rem;
-  bottom: -0.36rem;
-  width: 0.6rem;
-  height: 0.6rem;
-  background: var(--popover);
-  border: 1px solid var(--border);
-  border-top: 0;
-  border-left: 0;
-  rotate: 45deg;
-}
-
-@media (min-width: 1024px) {
-  .flying-robot {
-    --robot-size: 96px;
-  }
-}
-
 /* ============================================
    REDUCED MOTION
    JS motion is already gated by MotionConfig
@@ -411,12 +287,6 @@
     transition-duration: 0.01ms !important;
   }
 
-  /* The robot is the site's signature flourish, so it keeps its tilt even
-     when motion is reduced — the blanket rule above is re-asserted here
-     with the full duration. */
-  .robot-gif {
-    animation-duration: 12s !important;
-  }
 }
 
 /* ============================================

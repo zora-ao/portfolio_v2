@@ -15,7 +15,6 @@ import { sendContactEmail } from "@/actions/contact-action";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { ArrowRight } from "lucide-react";
 
 export default function ContactForm() {
   const [isPending, startTransition] =
@@ -57,13 +56,13 @@ export default function ContactForm() {
     >
       <div className="space-y-1">
         <Input
-          placeholder="Your Name"
+          placeholder="Name"
           {...form.register("name")}
           className="rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
         />
 
         {form.formState.errors.name && (
-          <p className="text-xs text-destructive">
+          <p className="text-sm text-foreground">
             {form.formState.errors.name.message}
           </p>
         )}
@@ -72,13 +71,13 @@ export default function ContactForm() {
       <div className="space-y-1">
         <Input
           type="email"
-          placeholder="Your Email"
+          placeholder="Email"
           {...form.register("email")}
           className="rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
         />
 
         {form.formState.errors.email && (
-          <p className="text-xs text-destructive">
+          <p className="text-sm text-foreground">
             {form.formState.errors.email.message}
           </p>
         )}
@@ -87,13 +86,13 @@ export default function ContactForm() {
       <div className="space-y-1">
         <Textarea
           rows={6}
-          placeholder="Your Message..."
+          placeholder="Message"
           {...form.register("message")}
           className="rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
         />
 
         {form.formState.errors.message && (
-          <p className="text-xs text-destructive">
+          <p className="text-sm text-foreground">
             {form.formState.errors.message.message}
           </p>
         )}
@@ -102,10 +101,9 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="link-underline group inline-flex items-center gap-2 pb-1 font-mono text-xs uppercase tracking-[0.2em] text-foreground transition-opacity disabled:opacity-50"
+        className="rounded-full bg-foreground px-6 py-2.5 text-sm font-medium text-background transition-[opacity,transform] hover:opacity-85 active:scale-[0.98] disabled:opacity-50"
       >
         {isPending ? "Sending…" : "Send message"}
-        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
       </button>
     </form>
   );

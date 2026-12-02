@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Reveal, SectionHeading } from "@/components/motion/reveal";
+import { SectionHeading } from "@/components/motion/reveal";
 import ProjectRow from "@/components/projects/project-row";
 import CursorPreview from "@/components/projects/cursor-preview";
 import ImagePreviewDialog from "@/components/image-preview-dialog";
@@ -16,14 +16,13 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects" className="scroll-mt-24 py-16 lg:py-24">
-      <SectionHeading index="02" title="Projects" />
+      <SectionHeading title="Projects" />
 
       <div className="border-b border-border">
-        {projects.map((project, index) => (
-          <Reveal key={project.title} delay={index * 0.08}>
+        {projects.map((project) => (
             <ProjectRow
+              key={project.title}
               project={project}
-              index={index}
               dimmed={hovered !== null && hovered !== project}
               onHover={setHovered}
               onSelect={(p) => {
@@ -31,7 +30,6 @@ export default function ProjectsSection() {
                 setSelected(p);
               }}
             />
-          </Reveal>
         ))}
       </div>
 

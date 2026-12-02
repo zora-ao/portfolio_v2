@@ -7,33 +7,24 @@ import { cn } from "@/lib/utils";
 import { EASE_EXPO, maskReveal } from "@/lib/animations";
 
 /**
- * Fades content up once, the first time it scrolls into view.
- * Pass `mount` for content that never scrolls (the sticky sidebar),
- * so it plays on load instead of waiting for an in-view trigger.
+ * Part of the single page-load sequence in the sidebar: fades its
+ * content up after `delay`. Content further down the page is not
+ * animated on scroll; the intro is the one orchestrated moment.
  */
 export function Reveal({
   children,
   delay = 0,
   className,
-  mount = false,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
-  mount?: boolean;
 }) {
-  const shown = { opacity: 1, y: 0 };
-
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      {...(mount
-        ? { animate: shown }
-        : {
-            whileInView: shown,
-            viewport: { once: true, margin: "-10% 0px" },
-          })}
-      transition={{ duration: 0.6, delay, ease: EASE_EXPO }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, delay, ease: EASE_EXPO }}
       className={className}
     >
       {children}
@@ -50,7 +41,7 @@ export function MaskText({
   as: Tag = "span",
   className,
   delay = 0,
-  stagger = 0.06,
+  stagger = 0.08,
 }: {
   text: string;
   as?: ElementType;
@@ -85,28 +76,22 @@ export function MaskText({
   );
 }
 
-/** Mono section label ("01 — About") that wipes in from the left. */
+/** Plain sentence-case section heading. */
 export function SectionHeading({
-  index,
   title,
   className,
 }: {
-  index: string;
   title: string;
   className?: string;
 }) {
   return (
-    <motion.h2
-      initial={{ clipPath: "inset(0 100% 0 0)" }}
-      whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-      viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ duration: 0.9, ease: EASE_EXPO }}
+    <h2
       className={cn(
-        "mb-10 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground",
+        "mb-10 text-2xl font-semibold tracking-tight text-foreground",
         className
       )}
     >
-      <span className="text-brand">{index}</span> — {title}
-    </motion.h2>
+      {title}
+    </h2>
   );
 }

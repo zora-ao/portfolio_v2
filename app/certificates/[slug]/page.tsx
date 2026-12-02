@@ -49,7 +49,7 @@ export default async function CertificatePage({
     <main className="mx-auto max-w-3xl px-6 py-16 lg:py-24">
       <Link
         href="/#certificates"
-        className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground"
+        className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
         Back
@@ -57,10 +57,10 @@ export default async function CertificatePage({
 
       {/* Overview */}
       <header className="mt-12">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-          {certificate.issuer} · {certificate.date}
+        <p className="text-sm text-muted-foreground">
+          {certificate.issuer}, {certificate.date}
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground lg:text-4xl">
+        <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-foreground lg:text-5xl">
           {certificate.name}
         </h1>
         <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
@@ -70,7 +70,7 @@ export default async function CertificatePage({
           href={certificate.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline group mt-6 inline-flex items-center gap-1 pb-0.5 font-mono text-xs uppercase tracking-[0.15em] text-foreground"
+          className="link-underline group mt-6 inline-flex items-center gap-1 pb-0.5 text-sm font-medium text-foreground"
         >
           View credential
           <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -89,17 +89,17 @@ export default async function CertificatePage({
 
       {/* Skills */}
       <section className="mt-16">
-        <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+        <h2 className="mb-4 text-xl font-semibold tracking-tight text-foreground">
           What I learned
         </h2>
-        <p className="font-mono text-sm text-foreground">
-          {certificate.skills.join(" · ")}
+        <p className="max-w-[62ch] leading-relaxed text-muted-foreground">
+          {certificate.skills.join(", ")}
         </p>
       </section>
 
       {/* Projects */}
       <section className="mt-16">
-        <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+        <h2 className="mb-4 text-xl font-semibold tracking-tight text-foreground">
           Projects
         </h2>
         <ul className="border-b border-border">
@@ -127,8 +127,8 @@ export default async function CertificatePage({
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {project.description}
               </p>
-              <p className="mt-2 font-mono text-xs text-muted-foreground/80">
-                {project.technologies.join(" · ")}
+              <p className="mt-2 text-sm text-muted-foreground">
+                {project.technologies.join(", ")}
               </p>
             </li>
           ))}

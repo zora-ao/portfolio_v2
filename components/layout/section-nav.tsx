@@ -6,6 +6,13 @@ import { cn } from "@/lib/utils";
 import { EASE_EXPO } from "@/lib/animations";
 import { SECTIONS, type SectionId } from "@/data/profile";
 
+const LABELS: Record<SectionId, string> = {
+  about: "About",
+  projects: "Projects",
+  certificates: "Certificates",
+  contact: "Contact",
+};
+
 export function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   history.replaceState(null, "", `#${id}`);
@@ -13,7 +20,7 @@ export function scrollToSection(id: string) {
 
 export default function SectionNav({ active }: { active: SectionId }) {
   return (
-    <nav aria-label="Sections" className="flex flex-col gap-4">
+    <nav aria-label="Sections" className="flex flex-col gap-2">
       {SECTIONS.map((id) => {
         const isActive = id === active;
 
@@ -21,7 +28,7 @@ export default function SectionNav({ active }: { active: SectionId }) {
           <a
             key={id}
             href={`#${id}`}
-            aria-current={isActive ? "true" : undefined}
+            aria-current={isActive ? "location" : undefined}
             onClick={(event) => {
               event.preventDefault();
               scrollToSection(id);
@@ -43,13 +50,13 @@ export default function SectionNav({ active }: { active: SectionId }) {
               animate={{ x: isActive ? 4 : 0 }}
               transition={{ duration: 0.4, ease: EASE_EXPO }}
               className={cn(
-                "font-mono text-xs uppercase tracking-[0.2em] transition-colors duration-300",
+                "text-sm transition-colors duration-300",
                 isActive
                   ? "text-foreground"
                   : "text-muted-foreground group-hover:text-foreground"
               )}
             >
-              {id}
+              {LABELS[id]}
             </motion.span>
           </a>
         );
