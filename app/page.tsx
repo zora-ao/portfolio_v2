@@ -5,6 +5,7 @@ import AboutSection from "@/components/sections/about-section";
 import ProjectsSection from "@/components/sections/projects-section";
 import CertificatesSection from "@/components/sections/certificates-section";
 import ContactSection from "@/components/sections/contact-section";
+import TopSongs from "@/components/music/top-songs";
 
 import { FAVORITE_SNAPSHOT, FAVORITE_TRACK_IDS } from "@/data/music";
 import { resolveFavorites } from "@/lib/music/favorites";
@@ -25,10 +26,11 @@ export default async function Home() {
         <Sidebar />
 
         <div className="pb-24 lg:pt-8">
-          <AboutSection favorites={favorites} />
+          <AboutSection />
           <ProjectsSection />
           <CertificatesSection />
           <ContactSection />
+          <TopSongs tracks={favorites} />
         </div>
       </main>
     </>

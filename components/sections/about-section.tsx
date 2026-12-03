@@ -1,7 +1,5 @@
 import { InView, SectionHeading } from "@/components/motion/reveal";
-import TopSongs from "@/components/music/top-songs";
 import { aboutParagraphs, skills, stats, timeline } from "@/data/profile";
-import type { Track } from "@/lib/music/schemas";
 
 function SubHeading({ children }: { children: string }) {
   return (
@@ -11,7 +9,7 @@ function SubHeading({ children }: { children: string }) {
   );
 }
 
-export default function AboutSection({ favorites }: { favorites: Track[] }) {
+export default function AboutSection() {
   return (
     <section id="about" className="py-16 lg:py-24">
       <SectionHeading title="About" reveal={false} />
@@ -26,10 +24,6 @@ export default function AboutSection({ favorites }: { favorites: Track[] }) {
           </p>
         ))}
       </div>
-
-      <InView>
-        <TopSongs tracks={favorites} />
-      </InView>
 
       <InView className="mt-14">
         <dl className="grid grid-cols-3 gap-6 border-y border-border py-8">
