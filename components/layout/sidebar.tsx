@@ -5,6 +5,7 @@ import SectionNav from "@/components/layout/section-nav";
 import ThemeToggle from "@/components/layout/theme-toggle";
 import GameLauncher from "@/components/game/game-launcher";
 import SnowToggle from "@/components/seasonal/snow-toggle";
+import MagneticLink from "@/components/motion/magnetic-link";
 
 import { SECTIONS, profile, socials, type SectionId } from "@/data/profile";
 import { useActiveSection } from "@/hooks/use-active-section";
@@ -33,6 +34,7 @@ export default function Sidebar() {
           as="h1"
           text={profile.name}
           delay={0.1}
+          scramble
           className="mt-6 block text-5xl leading-[0.95] font-bold tracking-[-0.03em] text-foreground xl:text-6xl"
         />
 
@@ -51,17 +53,9 @@ export default function Sidebar() {
       <Reveal delay={0.75}>
         <div className="flex items-center gap-2">
           {socials.map(({ label, href, icon: Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              title={label}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground focus-visible:border-foreground focus-visible:text-foreground focus-visible:outline-none"
-            >
+            <MagneticLink key={label} href={href} label={label}>
               <Icon className="h-4 w-4" />
-            </a>
+            </MagneticLink>
           ))}
 
           <div className="ml-auto flex items-center gap-3">

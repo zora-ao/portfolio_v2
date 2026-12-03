@@ -1,4 +1,4 @@
-import { SectionHeading } from "@/components/motion/reveal";
+import { InView, SectionHeading } from "@/components/motion/reveal";
 import TopSongs from "@/components/music/top-songs";
 import { aboutParagraphs, skills, stats, timeline } from "@/data/profile";
 import type { Track } from "@/lib/music/schemas";
@@ -16,7 +16,7 @@ export default function AboutSection({ favorites }: { favorites: Track[] }) {
     <section id="about" className="py-16 lg:py-24">
       <SectionHeading title="About" />
 
-      <div className="max-w-[62ch] space-y-5">
+      <InView className="max-w-[62ch] space-y-5">
         {aboutParagraphs.map((paragraph, index) => (
           <p
             key={index}
@@ -25,24 +25,28 @@ export default function AboutSection({ favorites }: { favorites: Track[] }) {
             {paragraph}
           </p>
         ))}
-      </div>
+      </InView>
 
-      <TopSongs tracks={favorites} />
+      <InView>
+        <TopSongs tracks={favorites} />
+      </InView>
 
-      <dl className="mt-14 grid grid-cols-3 gap-6 border-y border-border py-8">
-        {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col-reverse">
-            <dt className="mt-2 text-sm text-muted-foreground">
-              {stat.label}
-            </dt>
-            <dd className="text-4xl font-bold tracking-tight text-foreground tabular-nums">
-              {stat.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <InView className="mt-14">
+        <dl className="grid grid-cols-3 gap-6 border-y border-border py-8">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse">
+              <dt className="mt-2 text-sm text-muted-foreground">
+                {stat.label}
+              </dt>
+              <dd className="text-4xl font-bold tracking-tight text-foreground tabular-nums">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </InView>
 
-      <div className="mt-16">
+      <InView className="mt-16">
         <SubHeading>Experience</SubHeading>
         <ol>
           {timeline.map((item) => (
@@ -62,9 +66,9 @@ export default function AboutSection({ favorites }: { favorites: Track[] }) {
             </li>
           ))}
         </ol>
-      </div>
+      </InView>
 
-      <div className="mt-16">
+      <InView className="mt-16">
         <SubHeading>Stack</SubHeading>
         <ul className="flex flex-wrap gap-x-6 gap-y-4">
           {skills.map(({ name, icon: Icon }) => (
@@ -77,7 +81,7 @@ export default function AboutSection({ favorites }: { favorites: Track[] }) {
             </li>
           ))}
         </ul>
-      </div>
+      </InView>
     </section>
   );
 }

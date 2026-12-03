@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { SectionHeading } from "@/components/motion/reveal";
+import { InView, SectionHeading } from "@/components/motion/reveal";
 import ProjectRow from "@/components/projects/project-row";
 import CursorPreview from "@/components/projects/cursor-preview";
 import ImagePreviewDialog from "@/components/image-preview-dialog";
@@ -19,9 +19,9 @@ export default function ProjectsSection() {
       <SectionHeading title="Projects" />
 
       <div className="border-b border-border">
-        {projects.map((project) => (
+        {projects.map((project, index) => (
+          <InView key={project.title} delay={Math.min(index, 2) * 0.08}>
             <ProjectRow
-              key={project.title}
               project={project}
               dimmed={hovered !== null && hovered !== project}
               onHover={setHovered}
@@ -30,6 +30,7 @@ export default function ProjectsSection() {
                 setSelected(p);
               }}
             />
+          </InView>
         ))}
       </div>
 

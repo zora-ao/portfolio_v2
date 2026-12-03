@@ -43,10 +43,21 @@ export default function TrackCard({ track }: { track: Track }) {
             ? `Pause preview of ${track.title}`
             : `Play preview of ${track.title} by ${track.artist}`
         }
-        className="ml-1 shrink-0 rounded-full bg-foreground p-1.5 text-background transition-opacity hover:opacity-80"
+        className="group/play ml-1 shrink-0 rounded-full bg-foreground p-1.5 text-background transition-transform hover:scale-110 active:scale-95"
       >
         {playing ? (
-          <Pause aria-hidden className="h-3 w-3" />
+          <>
+            <span aria-hidden className="flex h-3 w-3 items-end justify-center gap-[2px] group-hover/play:hidden">
+              {[0, 1, 2].map((bar) => (
+                <span
+                  key={bar}
+                  className="eq-bar h-full w-[2px] rounded-full bg-background"
+                  style={{ animationDelay: `${bar * -0.25}s` }}
+                />
+              ))}
+            </span>
+            <Pause aria-hidden className="hidden h-3 w-3 group-hover/play:block" />
+          </>
         ) : (
           <Play aria-hidden className="h-3 w-3" />
         )}
