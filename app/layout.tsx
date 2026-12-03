@@ -13,11 +13,11 @@ const grotesk = Schibsted_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "Carl Jasper Ramos — Aspiring Full Stack Developer",
+    default: "Carl Jasper Ramos — Full Stack Developer",
     template: "%s | Carl Jasper Ramos",
   },
   description:
-    "Portfolio of Carl Jasper Ramos, Computer Science student and aspiring full stack developer building modern web applications with Next.js, React, and cloud databases.",
+    "Portfolio of Carl Jasper Ramos, Computer Science student and full stack developer building modern web applications with Next.js, React, and cloud databases.",
   keywords: [
     "Carl Jasper Ramos",
     "Full Stack Developer",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Carl Jasper Ramos" }],
   creator: "Carl Jasper Ramos",
   openGraph: {
-    title: "Carl Jasper Ramos — Aspiring Full Stack Developer",
+    title: "Carl Jasper Ramos — Full Stack Developer",
     description:
       "Computer Science student building modern full stack web applications.",
     type: "website",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Carl Jasper Ramos — Aspiring Full Stack Developer",
+    title: "Carl Jasper Ramos — Full Stack Developer",
     description:
       "Computer Science student building modern full stack web applications.",
   },
