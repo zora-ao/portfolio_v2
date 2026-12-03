@@ -39,6 +39,9 @@ export default function Sidebar() {
 
         <Reveal delay={0.35}>
           <p className="mt-4 text-lg font-medium text-foreground">{profile.role}</p>
+          <p className="mt-3 max-w-[34ch] text-[15px] leading-relaxed text-muted-foreground">
+            {profile.tagline}
+          </p>
         </Reveal>
 
         <Reveal delay={0.65} className="mt-10 hidden lg:block">
