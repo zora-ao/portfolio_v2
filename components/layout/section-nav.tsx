@@ -14,10 +14,6 @@ export const LABELS: Record<SectionId, string> = {
   contact: "Contact",
 };
 
-/**
- * Scrolls to a section, then moves keyboard focus there so the next Tab
- * continues inside that section instead of jumping back to the nav.
- */
 export function scrollToSection(id: string) {
   const section = document.getElementById(id);
   if (!section) return;

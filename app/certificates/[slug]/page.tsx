@@ -55,7 +55,6 @@ export default async function CertificatePage({
         Back
       </Link>
 
-      {/* Overview */}
       <header className="mt-12">
         <p className="text-sm text-muted-foreground">
           {certificate.issuer}, {certificate.date}
@@ -87,7 +86,6 @@ export default async function CertificatePage({
         />
       </div>
 
-      {/* Skills */}
       <section className="mt-16">
         <h2 className="mb-4 text-xl font-semibold tracking-tight text-foreground">
           What I learned
@@ -97,7 +95,6 @@ export default async function CertificatePage({
         </p>
       </section>
 
-      {/* Projects */}
       <section className="mt-16">
         <h2 className="mb-4 text-xl font-semibold tracking-tight text-foreground">
           Projects

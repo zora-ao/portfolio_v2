@@ -25,7 +25,6 @@ export default function AboutSection() {
         ))}
       </div>
 
-      {/* Stats */}
       <dl className="mt-14 grid grid-cols-3 gap-6 border-y border-border py-8">
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col-reverse">
@@ -39,7 +38,6 @@ export default function AboutSection() {
         ))}
       </dl>
 
-      {/* Timeline: a real sequence, so years lead each row */}
       <div className="mt-16">
         <SubHeading>Experience</SubHeading>
         <ol>
@@ -62,7 +60,6 @@ export default function AboutSection() {
         </ol>
       </div>
 
-      {/* Stack */}
       <div className="mt-16">
         <SubHeading>Stack</SubHeading>
         <ul className="flex flex-wrap gap-x-6 gap-y-4">

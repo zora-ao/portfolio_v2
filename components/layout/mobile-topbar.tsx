@@ -12,10 +12,6 @@ import { useActiveSection } from "@/hooks/use-active-section";
 
 const SHOW_AFTER = 320;
 
-/**
- * Small-screen bar that slides in once the intro block scrolls away.
- * It carries the section links that the sticky sidebar shows on desktop.
- */
 export default function MobileTopBar() {
   const [visible, setVisible] = useState(false);
   const active = useActiveSection(SECTIONS) as SectionId;

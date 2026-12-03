@@ -15,11 +15,6 @@ import type { Project } from "@/types/project";
 const OFFSET_X = 24;
 const OFFSET_Y = 24;
 
-/**
- * Floating screenshot that trails the cursor while a project row is
- * hovered. Only mounts on devices with a precise, hover-capable pointer,
- * so touch screens never get a stray preview.
- */
 export default function CursorPreview({
   project,
 }: {

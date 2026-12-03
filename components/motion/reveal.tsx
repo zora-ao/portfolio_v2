@@ -6,11 +6,6 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { EASE_EXPO, maskReveal } from "@/lib/animations";
 
-/**
- * Part of the single page-load sequence in the sidebar: fades its
- * content up after `delay`. Content further down the page is not
- * animated on scroll; the intro is the one orchestrated moment.
- */
 export function Reveal({
   children,
   delay = 0,
@@ -32,10 +27,6 @@ export function Reveal({
   );
 }
 
-/**
- * Splits text into words that each rise out of their own clipping
- * mask. Plays on mount, so it is meant for above-the-fold intros.
- */
 export function MaskText({
   text,
   as: Tag = "span",
@@ -76,7 +67,6 @@ export function MaskText({
   );
 }
 
-/** Plain sentence-case section heading. */
 export function SectionHeading({
   title,
   className,

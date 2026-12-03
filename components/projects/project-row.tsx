@@ -14,12 +14,6 @@ interface ProjectRowProps {
   onSelect: (project: Project) => void;
 }
 
-/**
- * The title is the real <button>; its ::after overlay stretches over the
- * whole row so the row stays clickable, while the description stays
- * readable to screen readers and the external link stays a sibling
- * (never nested inside an interactive element).
- */
 export default function ProjectRow({
   project,
   dimmed,
