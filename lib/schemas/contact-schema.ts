@@ -21,3 +21,10 @@ export const ContactSchema = z.object({
 });
 
 export type ContactInput = z.infer<typeof ContactSchema>;
+
+export const ContactSubmissionSchema = ContactSchema.extend({
+  website: z.string().max(500).default(""),
+  startedAt: z.number().int().nonnegative(),
+});
+
+export type ContactSubmission = z.infer<typeof ContactSubmissionSchema>;

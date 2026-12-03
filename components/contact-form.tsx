@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition, type BaseSyntheticEvent } from "react";
 
 import { useForm } from "react-hook-form";
 
@@ -30,9 +30,19 @@ export default function ContactForm() {
     },
   });
 
-  const onSubmit = (data: ContactInput) => {
+  const [startedAt, setStartedAt] = useState(() => Date.now());
+
+  const onSubmit = (data: ContactInput, event?: BaseSyntheticEvent) => {
+    const target = event?.target;
+    const website =
+      target instanceof HTMLFormElement ? new FormData(target).get("website") : null;
+
     startTransition(async () => {
-      const result = await sendContactEmail(data);
+      const result = await sendContactEmail({
+        ...data,
+        website: typeof website === "string" ? website : "",
+        startedAt,
+      });
 
       if (result.success) {
         toast.success(
@@ -40,6 +50,7 @@ export default function ContactForm() {
         );
 
         form.reset();
+        setStartedAt(Date.now());
       } else {
         toast.error(
           result.error ??
@@ -54,6 +65,18 @@ export default function ContactForm() {
       onSubmit={form.handleSubmit(onSubmit)}
       className="w-full max-w-lg space-y-6 text-left"
     >
+      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
+
       <div className="space-y-1">
         <Input
           placeholder="Name"
