@@ -1,9 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { certificates } from "@/data/certificates";
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return certificates.map(({ slug }) => ({ slug }));
+}
 
 interface CertificatePageProps {
   params: Promise<{
@@ -41,9 +47,7 @@ export default async function CertificatePage({
     (certificate) => certificate.slug === slug
   );
 
-  if (!certificate) {
-    return <div>Certificate not found.</div>;
-  }
+  if (!certificate) notFound();
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 lg:py-24">
@@ -80,8 +84,10 @@ export default async function CertificatePage({
         <Image
           src={certificate.image}
           alt={`${certificate.name} certificate`}
-          width={1200}
-          height={900}
+          placeholder="blur"
+          loading="eager"
+          fetchPriority="high"
+          sizes="(min-width: 48rem) 720px, calc(100vw - 3rem)"
           className="h-auto w-full"
         />
       </div>

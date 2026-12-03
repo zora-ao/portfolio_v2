@@ -1,4 +1,8 @@
 import { Certificate } from "@/types/certificates";
+import frontEndLibraries from "@/public/certificates/front_end_dev_libraries.png";
+import legacyDsaV7 from "@/public/certificates/legacy_dsa_v7.png";
+import legacyDsaV8 from "@/public/certificates/legacy_dsa_v8.png";
+import legacyResponsiveWebDesign from "@/public/certificates/legacy_responsive_web_design.png";
 
 export const certificates: Certificate[] = [
   {
@@ -8,7 +12,7 @@ export const certificates: Certificate[] = [
     date: "2023",
     description:
       "Completed responsive web design certification covering HTML, CSS, Flexbox, CSS Grid, and accessibility.",
-    image: "/certificates/legacy_responsive_web_design.png",
+    image: legacyResponsiveWebDesign,
     link: "https://www.freecodecamp.org/certification/ao_zora/responsive-web-design",
 
     skills: [
@@ -61,7 +65,7 @@ export const certificates: Certificate[] = [
     date: "2025",
     description:
       "Completed JavaScript algorithms and data structures certification covering fundamental programming concepts, algorithms, data structures, and problem-solving.",
-    image: "/certificates/legacy_dsa_v7.png",
+    image: legacyDsaV7,
     link: "https://www.freecodecamp.org/certification/ao_zora/javascript-algorithms-and-data-structures",
 
     skills: [
@@ -115,7 +119,7 @@ export const certificates: Certificate[] = [
     date: "2025",
     description:
       "Completed front-end development libraries certification covering React, Redux, React Router, Sass, and modern front-end development tools.",
-    image: "/certificates/front_end_dev_libraries.png",
+    image: frontEndLibraries,
     link: "https://www.freecodecamp.org/certification/ao_zora/front-end-development-libraries",
 
     skills: [
@@ -169,7 +173,7 @@ export const certificates: Certificate[] = [
     date: "2025",
     description:
       "Completed JavaScript algorithms and data structures certification covering JavaScript fundamentals, object-oriented programming, functional programming, algorithms, and data structures.",
-    image: "/certificates/legacy_dsa_v8.png",
+    image: legacyDsaV8,
     link: "https://www.freecodecamp.org/certification/ao_zora/javascript-algorithms-and-data-structures-v8",
 
     skills: [

@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 export interface CertificateProject {
   name: string;
   description: string;
@@ -11,7 +13,7 @@ export interface Certificate {
   issuer: string;
   date: string;
   description: string;
-  image: string;
+  image: StaticImageData;
   link: string;
   skills: string[];
   projects: CertificateProject[];
