@@ -1,5 +1,6 @@
 import type { IconType } from "@icons-pack/react-simple-icons";
 import {
+  SiClaude,
   SiFacebook,
   SiFlask,
   SiGit,
@@ -133,4 +134,5 @@ export const skills: { name: string; icon: IconType }[] = [
   { name: "Supabase", icon: SiSupabase },
   { name: "Git", icon: SiGit },
   { name: "GitHub", icon: SiGithub },
+  { name: "Claude", icon: SiClaude },
 ];
