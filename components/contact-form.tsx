@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition, type BaseSyntheticEvent } from "react";
 
 import { useForm } from "react-hook-form";
 
@@ -12,11 +12,9 @@ import {
 } from "@/lib/schemas/contact-schema";
 
 import { sendContactEmail } from "@/actions/contact-action";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { Send } from "lucide-react";
 
 export default function ContactForm() {
   const [isPending, startTransition] =
@@ -32,9 +30,19 @@ export default function ContactForm() {
     },
   });
 
-  const onSubmit = (data: ContactInput) => {
+  const [startedAt, setStartedAt] = useState(() => Date.now());
+
+  const onSubmit = (data: ContactInput, event?: BaseSyntheticEvent) => {
+    const target = event?.target;
+    const website =
+      target instanceof HTMLFormElement ? new FormData(target).get("website") : null;
+
     startTransition(async () => {
-      const result = await sendContactEmail(data);
+      const result = await sendContactEmail({
+        ...data,
+        website: typeof website === "string" ? website : "",
+        startedAt,
+      });
 
       if (result.success) {
         toast.success(
@@ -42,6 +50,7 @@ export default function ContactForm() {
         );
 
         form.reset();
+        setStartedAt(Date.now());
       } else {
         toast.error(
           result.error ??
@@ -54,17 +63,29 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={form.handleSubmit(onSubmit)}
-      className="space-y-4 md:w-2/3 w-full text-center border border-border bg-card px-5 py-6 rounded-2xl"
+      className="w-full max-w-lg space-y-6 text-left"
     >
+      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
+
       <div className="space-y-1">
         <Input
-          placeholder="Your Name"
+          placeholder="Name"
           {...form.register("name")}
-          className="border-border bg-background text-foreground"
+          className="rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
         />
 
         {form.formState.errors.name && (
-          <p className="text-sm text-destructive">
+          <p className="text-sm text-foreground">
             {form.formState.errors.name.message}
           </p>
         )}
@@ -73,13 +94,13 @@ export default function ContactForm() {
       <div className="space-y-1">
         <Input
           type="email"
-          placeholder="Your Email"
+          placeholder="Email"
           {...form.register("email")}
-          className="border-border bg-background text-foreground"
+          className="rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
         />
 
         {form.formState.errors.email && (
-          <p className="text-sm text-destructive">
+          <p className="text-sm text-foreground">
             {form.formState.errors.email.message}
           </p>
         )}
@@ -88,29 +109,25 @@ export default function ContactForm() {
       <div className="space-y-1">
         <Textarea
           rows={6}
-          placeholder="Your Message..."
+          placeholder="Message"
           {...form.register("message")}
-          className="border-border bg-background text-foreground"
+          className="rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 text-foreground shadow-none placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 dark:bg-transparent"
         />
 
         {form.formState.errors.message && (
-          <p className="text-sm text-destructive">
+          <p className="text-sm text-foreground">
             {form.formState.errors.message.message}
           </p>
         )}
       </div>
 
-      <Button
+      <button
         type="submit"
         disabled={isPending}
-        className="bg-brand text-brand-foreground hover:bg-brand-600 w-full active:scale-[0.98]"
+        className="rounded-full bg-foreground px-6 py-2.5 text-sm font-medium text-background transition-[opacity,transform] hover:opacity-85 active:scale-[0.98] disabled:opacity-50"
       >
-        <Send className="mr-2 h-4 w-4" />
-
-        {isPending
-          ? "Sending..."
-          : "Send Message"}
-      </Button>
+        {isPending ? "Sending…" : "Send message"}
+      </button>
     </form>
   );
 }

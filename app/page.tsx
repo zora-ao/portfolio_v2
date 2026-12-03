@@ -1,118 +1,36 @@
-"use client";
+import Sidebar from "@/components/layout/sidebar";
+import MobileTopBar from "@/components/layout/mobile-topbar";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import AboutSection from "@/components/sections/about-section";
+import ProjectsSection from "@/components/sections/projects-section";
+import CertificatesSection from "@/components/sections/certificates-section";
+import ContactSection from "@/components/sections/contact-section";
 
-import { EASE_EXPO } from "@/lib/animations";
+import { FAVORITE_SNAPSHOT, FAVORITE_TRACK_IDS } from "@/data/music";
+import { resolveFavorites } from "@/lib/music/favorites";
+import { lookupTracks } from "@/lib/music/itunes";
 
-import ProfileCard from "@/components/profile-card";
-import SkillsCard from "@/components/skills-card";
-import RightContainer from "@/components/right-container";
-import BottomNav from "@/components/navigation";
-
-import { Section } from "@/types/navigation";
-import { DotPattern } from "@/components/ui/dot-pattern";
-
-export default function Home() {
-  const [activeSection, setActiveSection] =
-    useState<Section>("profile");
+export default async function Home() {
+  const favorites = resolveFavorites({
+    ids: FAVORITE_TRACK_IDS,
+    fetched: await lookupTracks(FAVORITE_TRACK_IDS),
+    snapshot: FAVORITE_SNAPSHOT,
+  });
 
   return (
-    <main className="relative h-screen overflow-hidden bg-background text-foreground md:px-4 lg:px-8">
-      {/* Background */}
-      <DotPattern
-        className="
-          absolute
-          inset-0
-          z-0
-          h-full
-          w-full
-          text-foreground/10
-          animate-drift
-          [mask-image:linear-gradient(to_bottom_right,white,transparent,transparent)]
-        "
-      />
+    <>
+      <MobileTopBar />
 
-      {/* ================= MOBILE ================= */}
-      <div className="relative z-10 h-full lg:hidden">
-        {activeSection === "profile" ? (
-          <div className="mb-24 h-full overflow-y-auto px-4 scrollbar-hide">
-            <div className="space-y-4">
-              {[
-                <ProfileCard key="profile" />,
-                <SkillsCard key="skills" />,
-              ].map((card, index) => (
-                <motion.div
-                  key={card.key}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: 0.05 + index * 0.08,
-                    ease: EASE_EXPO,
-                  }}
-                >
-                  {card}
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="h-full">
-            <RightContainer
-              activeSection={activeSection}
-              setActiveSection={setActiveSection}
-            />
-          </div>
-        )}
+      <main className="mx-auto max-w-6xl px-6 lg:grid lg:grid-cols-[380px_1fr] lg:gap-16 lg:px-12">
+        <Sidebar />
 
-        {/* Floating Mobile Navigation */}
-        <BottomNav
-          activeSection={activeSection}
-          setActiveSection={setActiveSection}
-          mobile
-        />
-      </div>
-
-      {/* ================= DESKTOP ================= */}
-      <div className="relative z-10 hidden h-full lg:block">
-        <div className="mx-auto h-full max-w-7xl">
-          <div className="grid h-full gap-2 lg:grid-cols-[360px_1fr]">
-            {/* Left Side */}
-            <aside className="flex h-full flex-col justify-center gap-4 overflow-hidden scrollbar-hide">
-              <div className="space-y-4">
-                {[
-                  <ProfileCard key="profile" />,
-                  <SkillsCard key="skills" />,
-                ].map((card, index) => (
-                  <motion.div
-                    key={card.key}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: 0.05 + index * 0.08,
-                      ease: EASE_EXPO,
-                    }}
-                  >
-                    {card}
-                  </motion.div>
-                ))}
-              </div>
-            </aside>
-
-            {/* Right Side */}
-            <RightContainer
-              activeSection={
-                activeSection === "profile"
-                  ? "about"
-                  : activeSection
-              }
-              setActiveSection={setActiveSection}
-            />
-          </div>
+        <div className="pb-24 lg:pt-8">
+          <AboutSection favorites={favorites} />
+          <ProjectsSection />
+          <CertificatesSection />
+          <ContactSection />
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }

@@ -16,10 +16,6 @@ export function ThemeProvider({
       enableSystem={false}
       disableTransitionOnChange
     >
-      {/*
-       * Global reduced-motion guard: transform/layout motion
-       * is disabled for users who prefer it, everywhere.
-       */}
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </NextThemesProvider>
   );

@@ -1,150 +1,87 @@
-"use client";
+import { InView, SectionHeading } from "@/components/motion/reveal";
+import TopSongs from "@/components/music/top-songs";
+import { aboutParagraphs, skills, stats, timeline } from "@/data/profile";
+import type { Track } from "@/lib/music/schemas";
 
-import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
-import {
-  Code2,
-  FolderGit2,
-  GraduationCap,
-} from "lucide-react";
-
-import { EASE_EXPO } from "@/lib/animations";
-
-import Timeline from "../timeline";
-
-const timeline = [
-  {
-    year: "2024",
-    title: "Started Learning Web Development",
-    description:
-      "Learned HTML, CSS, and JavaScript and built my first websites.",
-  },
-  {
-    year: "2025",
-    title: "Started Computer Science",
-    description:
-      "Began my BS Computer Science journey and strengthened my programming fundamentals.",
-  },
-  {
-    year: "2025",
-    title: "Built Full Stack Projects",
-    description:
-      "Created projects using React, Next.js, Flask, MongoDB, Supabase, and PostgreSQL.",
-  },
-  {
-    year: "Future",
-    title: "Aspiring Software Engineer",
-    description:
-      "Continuing to learn modern technologies and build impactful applications.",
-  },
-];
-
-export default function AboutSection() {
+function SubHeading({ children }: { children: string }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: EASE_EXPO }}
-      className="space-y-8 py-6"
-    >
-      {/* Intro */}
-      <div>
-        <div className="mb-4">
-          <h1 className="text-2xl font-semibold">
-            About Me
-          </h1>
+    <h3 className="mb-6 text-base font-semibold text-foreground">
+      {children}
+    </h3>
+  );
+}
 
-          <p className="mt-1 text-sm text-muted-foreground">
-            A little about me and my journey in
-            software development.
+export default function AboutSection({ favorites }: { favorites: Track[] }) {
+  return (
+    <section id="about" className="py-16 lg:py-24">
+      <SectionHeading title="About" />
+
+      <InView className="max-w-[62ch] space-y-5">
+        {aboutParagraphs.map((paragraph, index) => (
+          <p
+            key={index}
+            className="text-base leading-relaxed text-muted-foreground lg:text-lg"
+          >
+            {paragraph}
           </p>
-        </div>
+        ))}
+      </InView>
 
-        <Card>
-          <CardContent className="px-6">
-            <div className="space-y-4">
-              <p className="text-sm">
-                I am Carl, a Computer Science student
-                passionate about building modern web
-                applications and continuously improving
-                my development skills.
-              </p>
+      <InView>
+        <TopSongs tracks={favorites} />
+      </InView>
 
-              <p className="text-sm">
-                My primary focus is creating full-stack
-                applications using modern JavaScript
-                frameworks, scalable backend technologies,
-                and cloud databases. I enjoy turning ideas
-                into practical solutions while learning
-                industry-standard tools and best practices.
-              </p>
-
-              <p className="text-sm">
-                Currently, I am focused on strengthening my
-                skills in Next.js, TypeScript, backend
-                development, and building real-world
-                projects that solve practical problems.
-              </p>
+      <InView className="mt-14">
+        <dl className="grid grid-cols-3 gap-6 border-y border-border py-8">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse">
+              <dt className="mt-2 text-sm text-muted-foreground">
+                {stat.label}
+              </dt>
+              <dd className="text-4xl font-bold tracking-tight text-foreground tabular-nums">
+                {stat.value}
+              </dd>
             </div>
-          </CardContent>
-        </Card>
-      </div>
+          ))}
+        </dl>
+      </InView>
 
-      {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <motion.div whileHover={{ y: -5 }}>
-          <Card className="h-full transition-all">
-            <CardContent className="p-5">
-              <Code2 className="mb-3 h-5 w-5 text-brand" />
+      <InView className="mt-16">
+        <SubHeading>Experience</SubHeading>
+        <ol>
+          {timeline.map((item) => (
+            <li
+              key={`${item.year}-${item.title}`}
+              className="grid grid-cols-[5rem_1fr] gap-6 border-t border-border py-5"
+            >
+              <span className="pt-0.5 text-sm text-muted-foreground tabular-nums">
+                {item.year}
+              </span>
+              <div>
+                <p className="font-medium text-foreground">{item.title}</p>
+                <p className="mt-1 max-w-[56ch] text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </InView>
 
-              <h2 className="text-3xl font-bold text-foreground">
-                4+
-              </h2>
-
-              <p className="mt-1 text-sm text-muted-foreground">
-                freeCodeCamp Certificates
-              </p>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        <motion.div whileHover={{ y: -5 }}>
-          <Card className="h-full transition-all">
-            <CardContent className="p-5">
-              <FolderGit2 className="mb-3 h-5 w-5 text-brand" />
-
-              <h2 className="text-3xl font-bold text-foreground">
-                5+
-              </h2>
-
-              <p className="mt-1 text-sm text-muted-foreground">
-                Personal Projects
-              </p>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        <motion.div whileHover={{ y: -5 }}>
-          <Card className="h-full transition-all">
-            <CardContent className="p-5">
-              <GraduationCap className="mb-3 h-5 w-5 text-brand" />
-
-              <h2 className="text-3xl font-bold text-foreground">
-                2025
-              </h2>
-
-              <p className="mt-1 text-sm text-muted-foreground">
-                Started Computer Science
-              </p>
-            </CardContent>
-          </Card>
-        </motion.div>
-      </div>
-
-      {/* Timeline */}
-      <div>
-        <Timeline items={timeline} />
-      </div>
-    </motion.div>
+      <InView className="mt-16">
+        <SubHeading>Stack</SubHeading>
+        <ul className="flex flex-wrap gap-x-6 gap-y-4">
+          {skills.map(({ name, icon: Icon }) => (
+            <li
+              key={name}
+              className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Icon size={14} className="shrink-0" />
+              {name}
+            </li>
+          ))}
+        </ul>
+      </InView>
+    </section>
   );
 }

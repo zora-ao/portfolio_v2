@@ -1,30 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { FlyingRobot } from "@/components/flying-robot";
+import SnowLayer from "@/components/seasonal/snow-layer";
+import { profile } from "@/data/profile";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const grotesk = Schibsted_Grotesk({
+  variable: "--font-grotesk",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.url),
   title: {
-    default: "Carl Jasper Ramos — Aspiring Full Stack Developer",
+    default: "Carl Jasper Ramos — Full Stack Developer",
     template: "%s | Carl Jasper Ramos",
   },
   description:
-    "Portfolio of Carl Jasper Ramos, Computer Science student and aspiring full stack developer building modern web applications with Next.js, React, and cloud databases.",
+    "Portfolio of Carl Jasper Ramos, Computer Science student and full stack developer building modern web applications with Next.js, React, and cloud databases.",
   keywords: [
     "Carl Jasper Ramos",
     "Full Stack Developer",
@@ -37,7 +32,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Carl Jasper Ramos" }],
   creator: "Carl Jasper Ramos",
   openGraph: {
-    title: "Carl Jasper Ramos — Aspiring Full Stack Developer",
+    title: "Carl Jasper Ramos — Full Stack Developer",
     description:
       "Computer Science student building modern full stack web applications.",
     type: "website",
@@ -45,8 +40,8 @@ export const metadata: Metadata = {
     siteName: "Carl Jasper Ramos",
   },
   twitter: {
-    card: "summary",
-    title: "Carl Jasper Ramos — Aspiring Full Stack Developer",
+    card: "summary_large_image",
+    title: "Carl Jasper Ramos — Full Stack Developer",
     description:
       "Computer Science student building modern full stack web applications.",
   },
@@ -54,8 +49,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#14171c" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
   ],
 };
 
@@ -67,15 +62,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
+      className={cn("antialiased", grotesk.variable, "font-sans")}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-screen">
         <Toaster />
         <ThemeProvider>
           {children}
+          <SnowLayer />
         </ThemeProvider>
-        <FlyingRobot />
       </body>
     </html>
   );

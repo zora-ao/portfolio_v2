@@ -1,7 +1,21 @@
 "use server";
 
+import { headers } from "next/headers";
 import { Resend } from "resend";
-import { ContactSchema } from "@/lib/schemas/contact-schema";
+
+import { checkSpam, createRateLimiter } from "@/lib/contact/spam";
+import { ContactSubmissionSchema } from "@/lib/schemas/contact-schema";
+
+const limiter = createRateLimiter({ limit: 3, windowMs: 10 * 60 * 1000 });
+
+async function clientKey(): Promise<string> {
+  const list = await headers();
+  return (
+    list.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    list.get("x-real-ip") ||
+    "unknown"
+  );
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -16,12 +30,30 @@ export async function sendContactEmail(
   formData: unknown
 ) {
   const validated =
-    ContactSchema.safeParse(formData);
+    ContactSubmissionSchema.safeParse(formData);
 
   if (!validated.success) {
     return {
       success: false,
       error: "Invalid form data",
+    };
+  }
+
+  const now = Date.now();
+  const verdict = checkSpam({
+    honeypot: validated.data.website,
+    startedAt: validated.data.startedAt,
+    now,
+  });
+
+  if (verdict.kind === "bot") {
+    return { success: true };
+  }
+
+  if (!limiter.allow({ key: await clientKey(), now })) {
+    return {
+      success: false,
+      error: "Too many messages. Please try again in a few minutes.",
     };
   }
 
@@ -53,8 +85,6 @@ export async function sendContactEmail(
   try {
     const { error } = await resend.emails.send({
       from: "Portfolio <onboarding@resend.dev>",
-
-      // Your email
       to: "carljasperramos97@gmail.com",
 
       replyTo: email,
