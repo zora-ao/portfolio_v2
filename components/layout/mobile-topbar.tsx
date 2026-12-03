@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import ThemeToggle from "@/components/layout/theme-toggle";
 import SnowToggle from "@/components/seasonal/snow-toggle";
+import CommandTrigger from "@/components/command/command-trigger";
 import { LABELS, scrollToSection } from "@/components/layout/section-nav";
 import { cn } from "@/lib/utils";
 import { SECTIONS, profile, type SectionId } from "@/data/profile";
@@ -39,6 +40,7 @@ export default function MobileTopBar() {
           {profile.name}
         </button>
         <div className="flex items-center">
+          <CommandTrigger compact />
           <SnowToggle />
           <ThemeToggle />
         </div>

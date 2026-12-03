@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import SnowLayer from "@/components/seasonal/snow-layer";
 import StringLights from "@/components/seasonal/string-lights";
+import CommandController from "@/components/command/command-controller";
 import { profile } from "@/data/profile";
 
 const grotesk = Schibsted_Grotesk({
@@ -73,6 +74,7 @@ export default function RootLayout({
           <StringLights />
           {children}
           <SnowLayer />
+          <CommandController />
         </ThemeProvider>
       </body>
     </html>

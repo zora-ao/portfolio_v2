@@ -1,10 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 
 import ModalDialog from "@/components/ui/modal-dialog";
+import { OPEN_GAME_EVENT } from "@/lib/command/events";
 
 const ConnectFour = dynamic(() => import("@/components/game/connect-four"), {
   ssr: false,
@@ -12,6 +13,12 @@ const ConnectFour = dynamic(() => import("@/components/game/connect-four"), {
 
 export default function GameLauncher() {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener(OPEN_GAME_EVENT, show);
+    return () => window.removeEventListener(OPEN_GAME_EVENT, show);
+  }, []);
 
   return (
     <>

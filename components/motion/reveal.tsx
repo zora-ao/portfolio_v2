@@ -28,12 +28,14 @@ export function MaskText({
   className,
   delay = 0,
   stagger = 0.08,
+  splitLetters = false,
 }: {
   text: string;
   as?: ElementType;
   className?: string;
   delay?: number;
   stagger?: number;
+  splitLetters?: boolean;
 }) {
   const words = text.split(" ");
 
@@ -43,12 +45,18 @@ export function MaskText({
         {words.map((word, i) => (
           <Fragment key={`${word}-${i}`}>
             {i > 0 ? " " : null}
-            <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+            <span className="inline-block pb-[0.08em] align-bottom [clip-path:inset(-1em_-0.5em_0_-0.5em)]">
               <span
                 className="mask-word inline-block"
                 style={delayStyle(delay + i * stagger)}
               >
-                {word}
+                {splitLetters
+                  ? Array.from(word, (letter, j) => (
+                      <span key={j} className="name-letter">
+                        {letter}
+                      </span>
+                    ))
+                  : word}
               </span>
             </span>
           </Fragment>
