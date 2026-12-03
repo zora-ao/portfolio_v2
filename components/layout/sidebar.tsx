@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 
 import { MaskText, Reveal } from "@/components/motion/reveal";
 import SectionNav from "@/components/layout/section-nav";
@@ -64,16 +63,6 @@ export default function Sidebar() {
               <Icon className="h-4 w-4" />
             </a>
           ))}
-
-          <a
-            href={profile.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-underline group ml-1 inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Resume
-            <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
 
           <div className="ml-auto flex items-center gap-3">
             <GameLauncher />

@@ -31,7 +31,6 @@ export const profile = {
     "Computer Science student building full-stack web apps with Next.js, Flask, and PostgreSQL. I like turning ideas into things people can use.",
   avatar: "/profile.png",
   email: "carljasperramos97@gmail.com",
-  resume: "/resume.pdf",
 } as const;
 
 export function LinkedInIcon({ className }: { className?: string }) {
