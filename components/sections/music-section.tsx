@@ -1,6 +1,7 @@
 import { SectionHeading } from "@/components/motion/reveal";
 import { PreviewProvider } from "@/components/music/preview-player";
 import TrackCard from "@/components/music/track-card";
+import VisitorPick from "@/components/music/visitor-pick";
 import { FAVORITE_TRACK_IDS } from "@/data/music";
 import { lookupTracks } from "@/lib/music/itunes";
 
@@ -32,6 +33,7 @@ export default async function MusicSection() {
             Songs are unavailable right now.
           </p>
         )}
+        <VisitorPick />
       </PreviewProvider>
     </section>
   );
