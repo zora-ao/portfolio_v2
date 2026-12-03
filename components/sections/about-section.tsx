@@ -11,7 +11,7 @@ function SubHeading({ children }: { children: string }) {
 
 export default function AboutSection() {
   return (
-    <section id="about" className="scroll-mt-24 py-16 lg:py-24">
+    <section id="about" className="py-16 lg:py-24">
       <SectionHeading title="About" />
 
       <div className="max-w-[62ch] space-y-5">

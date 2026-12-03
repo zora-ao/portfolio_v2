@@ -6,7 +6,7 @@ import { certificates } from "@/data/certificates";
 
 export default function CertificatesSection() {
   return (
-    <section id="certificates" className="scroll-mt-24 py-16 lg:py-24">
+    <section id="certificates" className="py-16 lg:py-24">
       <SectionHeading title="Certificates" />
 
       <ul className="border-b border-border">

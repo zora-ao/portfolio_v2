@@ -231,9 +231,26 @@
   }
 
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    /* Clears the mobile top bar (about 5.5rem with its section links). */
+    scroll-padding-top: 5.5rem;
     @apply font-sans;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 0;
+    }
+  }
+
+  /* Sections take programmatic focus after a nav jump; no ring needed. */
+  section[id]:focus {
+    outline: none;
   }
 
   body {

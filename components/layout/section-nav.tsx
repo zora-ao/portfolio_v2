@@ -6,15 +6,27 @@ import { cn } from "@/lib/utils";
 import { EASE_EXPO } from "@/lib/animations";
 import { SECTIONS, type SectionId } from "@/data/profile";
 
-const LABELS: Record<SectionId, string> = {
+export const LABELS: Record<SectionId, string> = {
   about: "About",
   projects: "Projects",
   certificates: "Certificates",
   contact: "Contact",
 };
 
+/**
+ * Scrolls to a section, then moves keyboard focus there so the next Tab
+ * continues inside that section instead of jumping back to the nav.
+ */
 export function scrollToSection(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const section = document.getElementById(id);
+  if (!section) return;
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  section.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+
+  if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
+  section.focus({ preventScroll: true });
+
   history.replaceState(null, "", `#${id}`);
 }
 

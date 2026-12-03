@@ -12,7 +12,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 py-16 lg:min-h-[60vh] lg:py-24"
+      className="py-16 lg:min-h-[60vh] lg:py-24"
     >
       <SectionHeading title="Contact" />
 

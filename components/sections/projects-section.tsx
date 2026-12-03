@@ -15,7 +15,7 @@ export default function ProjectsSection() {
   const [selected, setSelected] = useState<Project | null>(null);
 
   return (
-    <section id="projects" className="scroll-mt-24 py-16 lg:py-24">
+    <section id="projects" className="py-16 lg:py-24">
       <SectionHeading title="Projects" />
 
       <div className="border-b border-border">
