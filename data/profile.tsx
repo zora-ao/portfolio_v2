@@ -73,8 +73,8 @@ export const socials: {
 
 export const aboutParagraphs = [
   "I am Carl, a Computer Science student passionate about building modern web applications and continuously improving my development skills.",
-  "My primary focus is creating full-stack applications using modern JavaScript frameworks, scalable backend technologies, and cloud databases. I enjoy turning ideas into practical solutions while learning industry-standard tools and best practices.",
-  "Currently, I am focused on strengthening my skills in Next.js, TypeScript, backend development, and building real-world projects that solve practical problems.",
+  "My primary focus is creating full-stack applications using modern JavaScript frameworks, scalable backend technologies, and cloud databases. I build with AI coding agents: I plan the work, write clear specs, and direct the agent through it, then review, test, and take ownership of every change that ships.",
+  "Currently, I am learning agentic coding workflows, such as breaking features into tasks an agent can carry out, giving it the right context, and checking its output against tests. I am also strengthening my fundamentals in Next.js, TypeScript, and backend development, because guiding an agent well depends on knowing what good code looks like.",
 ];
 
 export const stats = [
