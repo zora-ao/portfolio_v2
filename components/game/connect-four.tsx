@@ -239,7 +239,7 @@ export default function ConnectFour() {
       {showThinking && (
         <div
           aria-label="Bot score per column"
-          className="mb-1 grid grid-cols-7 gap-1 px-2 text-center text-[10px] leading-4 text-muted-foreground tabular-nums sm:gap-1.5 sm:px-3"
+          className="mb-1 grid grid-cols-7 gap-1 px-2 text-center text-[0.6875rem] leading-4 text-muted-foreground tabular-nums sm:gap-1.5 sm:px-3"
         >
           {Array.from({ length: COLUMNS }, (_, column) => {
             const score = scores?.[column];

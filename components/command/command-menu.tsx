@@ -255,7 +255,7 @@ export default function CommandMenu({
           onKeyDown={onKeyDown}
           className="h-13 w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground sm:text-sm"
         />
-        <kbd className="hidden rounded border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground sm:block">
+        <kbd className="hidden rounded border border-border px-1.5 py-0.5 text-[0.6875rem] text-muted-foreground sm:block">
           Esc
         </kbd>
       </div>
