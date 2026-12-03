@@ -53,8 +53,6 @@ export async function sendContactEmail(
   try {
     const { error } = await resend.emails.send({
       from: "Portfolio <onboarding@resend.dev>",
-
-      // Your email
       to: "carljasperramos97@gmail.com",
 
       replyTo: email,
