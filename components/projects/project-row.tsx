@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Trophy } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 
 import { cn } from "@/lib/utils";
@@ -47,6 +47,12 @@ export default function ProjectRow({
           <span className="text-sm text-muted-foreground">
             {project.category}
           </span>
+          {project.award && (
+            <span className="inline-flex items-center gap-1.5 self-center rounded-full border border-border px-2.5 py-0.5 text-xs text-foreground">
+              <Trophy aria-hidden className="h-3 w-3" />
+              {project.award}
+            </span>
+          )}
         </div>
 
         <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">

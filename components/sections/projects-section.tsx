@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 
 import { InView, SectionHeading } from "@/components/motion/reveal";
 import ProjectRow from "@/components/projects/project-row";
+import HackathonHighlight from "@/components/projects/hackathon-highlight";
 
 import { projects } from "@/data/projects";
 import type { Project } from "@/types/project";
@@ -25,6 +26,10 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="py-16 lg:py-24">
       <SectionHeading title="Projects" />
+
+      <InView>
+        <HackathonHighlight />
+      </InView>
 
       <div className="border-b border-border">
         {projects.map((project) => (
