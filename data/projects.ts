@@ -15,6 +15,7 @@ export const projects: Project[] = [
   {
     title: "Kuryenta",
     category: "Team project",
+    award: "Hackathon 1st runner-up",
     description:
       "Helps Filipino households track electricity use against a peso budget. Log meter readings, see what each appliance costs, plan usage to fit the month, and check if solar pays off. I built the frontend in a team of five.",
 

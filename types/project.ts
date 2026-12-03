@@ -11,6 +11,7 @@ export interface Project {
     icon: IconType;
   }[];
 
+  award?: string;
   github?: string;
   live?: string;
 }

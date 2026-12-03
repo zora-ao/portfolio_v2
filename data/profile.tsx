@@ -112,7 +112,7 @@ export const timeline = [
     year: "2026",
     title: "Frontend on Kuryenta",
     description:
-      "Built the frontend in a team of five for an app that helps Filipino households plan their electricity use against a budget.",
+      "Built the frontend in a team of five for an app that helps Filipino households plan their electricity use against a budget. It won 1st runner-up at our school hackathon on SDG 7.",
   },
   {
     year: "Now",
