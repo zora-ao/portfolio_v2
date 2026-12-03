@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
+import type { ElementType, ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
@@ -27,73 +27,23 @@ export function Reveal({
   );
 }
 
-const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=?";
-const LOWER = "abcdefghijklmnopqrstuvwxyz#%&*+=?";
-const SCRAMBLE_MS = 550;
-const FRAME_MS = 35;
-
-function scrambleWord({ word, progress }: { word: string; progress: number }): string {
-  const settled = Math.floor(word.length * progress);
-  return [...word]
-    .map((char, index) => {
-      if (index < settled) return char;
-      const pool = char === char.toLowerCase() ? LOWER : UPPER;
-      return pool[Math.floor(Math.random() * pool.length)];
-    })
-    .join("");
-}
-
-function useScramble({ words, enabled }: { words: string[]; enabled: boolean }) {
-  const [overlay, setOverlay] = useState<string[] | null>(null);
-  const timer = useRef<number | null>(null);
-
-  useEffect(
-    () => () => {
-      if (timer.current !== null) window.clearInterval(timer.current);
-    },
-    []
-  );
-
-  const start = () => {
-    if (!enabled || timer.current !== null) return;
-    const began = performance.now();
-    const id = window.setInterval(() => {
-      const progress = (performance.now() - began) / SCRAMBLE_MS;
-      if (progress >= 1) {
-        window.clearInterval(id);
-        timer.current = null;
-        setOverlay(null);
-        return;
-      }
-      setOverlay(words.map((word) => scrambleWord({ word, progress })));
-    }, FRAME_MS);
-    timer.current = id;
-  };
-
-  return { overlay, start };
-}
-
 export function MaskText({
   text,
   as: Tag = "span",
   className,
   delay = 0,
   stagger = 0.08,
-  scramble = false,
 }: {
   text: string;
   as?: ElementType;
   className?: string;
   delay?: number;
   stagger?: number;
-  scramble?: boolean;
 }) {
   const words = text.split(" ");
-  const reduce = useReducedMotion();
-  const { overlay, start } = useScramble({ words, enabled: scramble && !reduce });
 
   return (
-    <Tag className={className} aria-label={text} onMouseEnter={start}>
+    <Tag className={className} aria-label={text}>
       <motion.span
         aria-hidden
         initial="hidden"
@@ -106,13 +56,8 @@ export function MaskText({
             key={`${word}-${i}`}
             className="inline-block overflow-hidden pb-[0.08em] align-bottom"
           >
-            <motion.span variants={maskReveal} className="relative inline-block">
-              <span className={overlay ? "invisible" : undefined}>{word}</span>
-              {overlay && (
-                <span className="absolute top-0 left-0 whitespace-nowrap">
-                  {overlay[i]}
-                </span>
-              )}
+            <motion.span variants={maskReveal} className="inline-block">
+              {word}
               {i < words.length - 1 ? " " : ""}
             </motion.span>
           </span>

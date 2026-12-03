@@ -34,7 +34,6 @@ export default function Sidebar() {
           as="h1"
           text={profile.name}
           delay={0.1}
-          scramble
           className="mt-6 block text-5xl leading-[0.95] font-bold tracking-[-0.03em] text-foreground xl:text-6xl"
         />
 
