@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 
 import ThemeToggle from "@/components/layout/theme-toggle";
 import SnowToggle from "@/components/seasonal/snow-toggle";
 import { LABELS, scrollToSection } from "@/components/layout/section-nav";
-import { EASE_EXPO } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 import { SECTIONS, profile, type SectionId } from "@/data/profile";
 import { useActiveSection } from "@/hooks/use-active-section";
@@ -25,12 +23,12 @@ export default function MobileTopBar() {
   }, []);
 
   return (
-    <motion.header
-      initial={false}
-      animate={{ y: visible ? "0%" : "-100%" }}
-      transition={{ duration: 0.4, ease: EASE_EXPO }}
+    <header
       inert={!visible}
-      className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/80 backdrop-blur lg:hidden"
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 border-b border-border bg-background/80 backdrop-blur transition-transform duration-400 ease-(--ease-expo) motion-reduce:transition-none lg:hidden",
+        !visible && "-translate-y-full"
+      )}
     >
       <div className="flex items-center justify-between px-6 pt-2">
         <button
@@ -48,7 +46,7 @@ export default function MobileTopBar() {
 
       <nav
         aria-label="Sections"
-        className="scrollbar-hide flex gap-4 overflow-x-auto px-6 pb-2"
+        className="tab-underline scrollbar-hide flex gap-4 overflow-x-auto px-6 pb-2"
       >
         {SECTIONS.map((id) => {
           const isActive = id === active;
@@ -62,23 +60,15 @@ export default function MobileTopBar() {
                 scrollToSection(id);
               }}
               className={cn(
-                "relative shrink-0 py-1.5 text-sm transition-colors duration-300",
+                "shrink-0 py-1.5 text-sm transition-colors duration-300",
                 isActive ? "text-foreground" : "text-muted-foreground"
               )}
             >
               {LABELS[id]}
-              {isActive && (
-                <motion.span
-                  layoutId="mobile-nav-underline"
-                  aria-hidden
-                  transition={{ duration: 0.4, ease: EASE_EXPO }}
-                  className="absolute inset-x-0 bottom-0 h-px bg-foreground"
-                />
-              )}
             </a>
           );
         })}
       </nav>
-    </motion.header>
+    </header>
   );
 }

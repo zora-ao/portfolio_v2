@@ -1,10 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 import { cn } from "@/lib/utils";
-import { EASE_EXPO } from "@/lib/animations";
 import { SECTIONS, type SectionId } from "@/data/profile";
+import { useActiveSection } from "@/hooks/use-active-section";
 
 export const LABELS: Record<SectionId, string> = {
   about: "About",
@@ -26,7 +24,9 @@ export function scrollToSection(id: string) {
   history.replaceState(null, "", `#${id}`);
 }
 
-export default function SectionNav({ active }: { active: SectionId }) {
+export default function SectionNav() {
+  const active = useActiveSection(SECTIONS);
+
   return (
     <nav aria-label="Sections" className="flex flex-col gap-2">
       {SECTIONS.map((id) => {
@@ -43,29 +43,25 @@ export default function SectionNav({ active }: { active: SectionId }) {
             }}
             className="group flex w-fit items-center gap-4 py-1"
           >
-            <motion.span
+            <span
               aria-hidden
-              animate={{ width: isActive ? 64 : 32 }}
-              transition={{ duration: 0.4, ease: EASE_EXPO }}
               className={cn(
-                "h-px transition-[background-color,width] duration-300",
+                "h-px transition-[width,background-color] duration-400 ease-(--ease-expo) motion-reduce:transition-colors",
                 isActive
-                  ? "bg-foreground"
-                  : "bg-muted-foreground/50 group-hover:w-12! group-hover:bg-foreground"
+                  ? "w-16 bg-foreground"
+                  : "w-8 bg-muted-foreground/50 group-hover:w-12 group-hover:bg-foreground"
               )}
             />
-            <motion.span
-              animate={{ x: isActive ? 4 : 0 }}
-              transition={{ duration: 0.4, ease: EASE_EXPO }}
+            <span
               className={cn(
-                "text-sm transition-colors duration-300",
+                "text-sm transition-[translate,color] duration-400 ease-(--ease-expo) motion-reduce:transition-colors",
                 isActive
-                  ? "text-foreground"
+                  ? "translate-x-1 text-foreground"
                   : "text-muted-foreground group-hover:text-foreground"
               )}
             >
               {LABELS[id]}
-            </motion.span>
+            </span>
           </a>
         );
       })}

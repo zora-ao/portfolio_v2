@@ -1,10 +1,10 @@
-"use client";
-
-import type { ElementType, ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Fragment, type ElementType, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
-import { EASE_EXPO, maskReveal } from "@/lib/animations";
+
+function delayStyle(seconds: number) {
+  return seconds > 0 ? { animationDelay: `${seconds}s` } : undefined;
+}
 
 export function Reveal({
   children,
@@ -16,14 +16,9 @@ export function Reveal({
   className?: string;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay, ease: EASE_EXPO }}
-      className={className}
-    >
+    <div className={cn("rise-in", className)} style={delayStyle(delay)}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -44,76 +39,53 @@ export function MaskText({
 
   return (
     <Tag className={className} aria-label={text}>
-      <motion.span
-        aria-hidden
-        initial="hidden"
-        animate="visible"
-        transition={{ staggerChildren: stagger, delayChildren: delay }}
-        className="inline"
-      >
+      <span aria-hidden className="inline">
         {words.map((word, i) => (
-          <span
-            key={`${word}-${i}`}
-            className="inline-block overflow-hidden pb-[0.08em] align-bottom"
-          >
-            <motion.span variants={maskReveal} className="inline-block">
-              {word}
-              {i < words.length - 1 ? " " : ""}
-            </motion.span>
-          </span>
+          <Fragment key={`${word}-${i}`}>
+            {i > 0 ? " " : null}
+            <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+              <span
+                className="mask-word inline-block"
+                style={delayStyle(delay + i * stagger)}
+              >
+                {word}
+              </span>
+            </span>
+          </Fragment>
         ))}
-      </motion.span>
+      </span>
     </Tag>
   );
 }
 
-function useInViewMotion(delay: number) {
-  const reduce = useReducedMotion();
-  return {
-    initial: reduce ? false : { opacity: 0, y: 16, filter: "blur(6px)" },
-    whileInView: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transitionEnd: { filter: "none" },
-    },
-    viewport: { once: true, amount: 0.15 },
-    transition: { duration: 0.8, delay, ease: EASE_EXPO },
-  } as const;
-}
-
 export function InView({
   children,
-  delay = 0,
   className,
 }: {
   children: ReactNode;
-  delay?: number;
   className?: string;
 }) {
-  return (
-    <motion.div {...useInViewMotion(delay)} className={className}>
-      {children}
-    </motion.div>
-  );
+  return <div className={cn("in-view", className)}>{children}</div>;
 }
 
 export function SectionHeading({
   title,
   className,
+  reveal = true,
 }: {
   title: string;
   className?: string;
+  reveal?: boolean;
 }) {
   return (
-    <motion.h2
-      {...useInViewMotion(0)}
+    <h2
       className={cn(
+        reveal && "in-view",
         "mb-10 text-2xl font-semibold tracking-tight text-foreground",
         className
       )}
     >
       {title}
-    </motion.h2>
+    </h2>
   );
 }

@@ -23,7 +23,7 @@ export default function SnowToggle() {
       <Snowflake
         aria-hidden
         className={cn(
-          "h-4 w-4 transition-transform duration-500",
+          "h-4 w-4 transition-transform duration-500 motion-reduce:transition-none",
           enabled && "rotate-60"
         )}
       />

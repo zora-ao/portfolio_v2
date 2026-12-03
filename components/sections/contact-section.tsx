@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { InView, SectionHeading } from "@/components/motion/reveal";
-import ContactForm from "@/components/contact-form";
+import LazyContactForm from "@/components/lazy-contact-form";
 import { profile, socials } from "@/data/profile";
 
 const contactLinks = socials.filter(
@@ -38,7 +38,7 @@ export default function ContactSection() {
               {label}
               <ArrowUpRight
                 aria-hidden
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-300 motion-reduce:transition-none group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
             </a>
           ))}
@@ -46,7 +46,7 @@ export default function ContactSection() {
       </InView>
 
       <InView className="mt-16">
-        <ContactForm />
+        <LazyContactForm />
       </InView>
     </section>
   );

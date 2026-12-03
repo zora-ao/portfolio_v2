@@ -1,5 +1,3 @@
-"use client";
-
 import { MaskText, Reveal } from "@/components/motion/reveal";
 import SectionNav from "@/components/layout/section-nav";
 import ThemeToggle from "@/components/layout/theme-toggle";
@@ -7,19 +5,16 @@ import GameLauncher from "@/components/game/game-launcher";
 import SnowToggle from "@/components/seasonal/snow-toggle";
 import MagneticLink from "@/components/motion/magnetic-link";
 
-import { SECTIONS, profile, socials, type SectionId } from "@/data/profile";
-import { useActiveSection } from "@/hooks/use-active-section";
+import { profile, socials } from "@/data/profile";
 
 export default function Sidebar() {
-  const active = useActiveSection(SECTIONS) as SectionId;
-
   return (
     <aside className="flex flex-col justify-between gap-12 pt-20 pb-8 lg:sticky lg:top-0 lg:h-screen lg:py-14">
       <div>
         <Reveal>
           <p className="flex items-center gap-2.5 text-sm text-muted-foreground">
             <span aria-hidden className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inset-0 rounded-full bg-foreground opacity-60 motion-safe:animate-ping" />
+              <span className="status-ping absolute inset-0 rounded-full bg-foreground" />
               <span className="relative h-2 w-2 rounded-full bg-foreground" />
             </span>
             <span>
@@ -45,7 +40,7 @@ export default function Sidebar() {
         </Reveal>
 
         <Reveal delay={0.65} className="mt-10 hidden lg:block">
-          <SectionNav active={active} />
+          <SectionNav />
         </Reveal>
       </div>
 

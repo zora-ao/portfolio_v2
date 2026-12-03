@@ -43,7 +43,7 @@ export default function TrackCard({ track }: { track: Track }) {
             ? `Pause preview of ${track.title}`
             : `Play preview of ${track.title} by ${track.artist}`
         }
-        className="group/play ml-1 shrink-0 rounded-full bg-foreground p-1.5 text-background transition-transform hover:scale-110 active:scale-95"
+        className="group/play ml-1 shrink-0 rounded-full bg-foreground p-1.5 text-background transition-transform motion-reduce:transition-none hover:scale-110 active:scale-95"
       >
         {playing ? (
           <>

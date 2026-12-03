@@ -1,11 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 
 import { cn } from "@/lib/utils";
-import { EASE_EXPO } from "@/lib/animations";
 import type { Project } from "@/types/project";
 
 interface ProjectRowProps {
@@ -24,24 +22,18 @@ export default function ProjectRow({
   const href = project.live ?? project.github;
 
   return (
-    <motion.div
+    <div
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") onHover(project);
       }}
       onPointerLeave={() => onHover(null)}
-      initial="rest"
-      whileHover="hover"
       className={cn(
         "group relative grid grid-cols-[1fr_auto] gap-x-6 border-t border-border py-8 transition-opacity duration-300",
         dimmed && "opacity-40"
       )}
     >
       <div className="min-w-0">
-        <motion.div
-          variants={{ rest: { x: 0 }, hover: { x: 6 } }}
-          transition={{ duration: 0.4, ease: EASE_EXPO }}
-          className="flex flex-wrap items-baseline gap-x-3 gap-y-1"
-        >
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 transition-transform duration-400 ease-(--ease-expo) group-hover:translate-x-1.5">
           <h3 className="text-2xl font-semibold tracking-tight text-foreground">
             <button
               type="button"
@@ -55,7 +47,7 @@ export default function ProjectRow({
           <span className="text-sm text-muted-foreground">
             {project.category}
           </span>
-        </motion.div>
+        </div>
 
         <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
           {project.description}
@@ -95,10 +87,10 @@ export default function ProjectRow({
             onClick={() => onHover(null)}
             className="rounded-full p-1.5 text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 motion-reduce:transition-none group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }

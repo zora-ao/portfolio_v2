@@ -1,14 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 
 import { InView, SectionHeading } from "@/components/motion/reveal";
 import ProjectRow from "@/components/projects/project-row";
-import CursorPreview from "@/components/projects/cursor-preview";
-import ImagePreviewDialog from "@/components/image-preview-dialog";
 
 import { projects } from "@/data/projects";
 import type { Project } from "@/types/project";
+
+const ImagePreviewDialog = dynamic(
+  () => import("@/components/image-preview-dialog"),
+  { ssr: false }
+);
+
+const CursorPreview = dynamic(() => import("@/components/projects/cursor-preview"), {
+  ssr: false,
+});
 
 export default function ProjectsSection() {
   const [hovered, setHovered] = useState<Project | null>(null);
@@ -19,8 +27,8 @@ export default function ProjectsSection() {
       <SectionHeading title="Projects" />
 
       <div className="border-b border-border">
-        {projects.map((project, index) => (
-          <InView key={project.title} delay={Math.min(index, 2) * 0.08}>
+        {projects.map((project) => (
+          <InView key={project.title}>
             <ProjectRow
               project={project}
               dimmed={hovered !== null && hovered !== project}
