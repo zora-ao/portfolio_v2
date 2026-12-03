@@ -1,4 +1,4 @@
-import { InView, SectionHeading } from "@/components/motion/reveal";
+import { InView, SectionHeading, Settle } from "@/components/motion/reveal";
 import { aboutParagraphs, skills, stats, timeline } from "@/data/profile";
 
 function SubHeading({ children }: { children: string }) {
@@ -12,16 +12,17 @@ function SubHeading({ children }: { children: string }) {
 export default function AboutSection() {
   return (
     <section id="about" className="py-16 lg:py-24">
-      <SectionHeading title="About" reveal={false} />
+      <Settle delay={0.25}>
+        <SectionHeading title="About" reveal={false} />
+      </Settle>
 
       <div className="max-w-[62ch] space-y-5">
         {aboutParagraphs.map((paragraph, index) => (
-          <p
-            key={index}
-            className="text-base leading-relaxed text-muted-foreground lg:text-lg"
-          >
-            {paragraph}
-          </p>
+          <Settle key={index} delay={0.35 + index * 0.1}>
+            <p className="text-base leading-relaxed text-muted-foreground lg:text-lg">
+              {paragraph}
+            </p>
+          </Settle>
         ))}
       </div>
 

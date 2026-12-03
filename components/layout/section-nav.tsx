@@ -28,7 +28,7 @@ export default function SectionNav() {
   const active = useActiveSection(SECTIONS);
 
   return (
-    <nav aria-label="Sections" className="flex flex-col gap-2">
+    <nav aria-label="Sections" className="flex flex-col gap-2 [@media(max-height:760px)]:gap-0.5">
       {SECTIONS.map((id) => {
         const isActive = id === active;
 
@@ -41,7 +41,7 @@ export default function SectionNav() {
               event.preventDefault();
               scrollToSection(id);
             }}
-            className="group flex w-fit items-center gap-4 py-1"
+            className="group flex w-fit items-center gap-4 py-1 [@media(max-height:760px)]:py-0.5"
           >
             <span
               aria-hidden

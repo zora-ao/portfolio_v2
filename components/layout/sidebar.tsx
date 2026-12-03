@@ -14,7 +14,7 @@ import { profile, socials } from "@/data/profile";
 
 export default function Sidebar() {
   return (
-    <aside className="flex flex-col justify-between gap-12 pt-20 pb-8 lg:sticky lg:top-0 lg:h-screen lg:py-14 lg:[@media(max-height:760px)]:py-8">
+    <aside className="flex flex-col justify-between gap-12 pt-20 pb-8 lg:sticky lg:top-0 lg:h-screen lg:py-14 lg:[@media(max-height:760px)]:gap-8 lg:[@media(max-height:760px)]:py-6">
       <div>
         <Reveal>
           <p className="flex items-center gap-2.5 text-sm text-muted-foreground">
@@ -56,6 +56,7 @@ export default function Sidebar() {
 
         <Reveal delay={0.65} className="mt-10 hidden lg:block [@media(max-height:760px)]:mt-6">
           <SectionNav />
+          <CommandTrigger className="mt-8 [@media(max-height:760px)]:mt-4 [@media(max-height:760px)]:py-1.5" />
         </Reveal>
       </div>
 
@@ -68,7 +69,6 @@ export default function Sidebar() {
           ))}
 
           <div className="ml-auto flex items-center gap-3">
-            <CommandTrigger />
             <GameLauncher />
             <div className="flex items-center">
               <SnowToggle />

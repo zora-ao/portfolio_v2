@@ -22,6 +22,22 @@ export function Reveal({
   );
 }
 
+export function Settle({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  return (
+    <div className={cn("settle-in", className)} style={delayStyle(delay)}>
+      {children}
+    </div>
+  );
+}
+
 export function MaskText({
   text,
   as: Tag = "span",
