@@ -28,7 +28,7 @@ export const profile = {
   name: "Carl Jasper Ramos",
   role: "Full Stack Developer",
   tagline:
-    "Computer Science student building full-stack web apps with Next.js, Flask, and PostgreSQL. I like turning ideas into things people can use.",
+    "Computer Science student building full-stack web apps with Next.js and PostgreSQL, working alongside AI coding agents. I like turning ideas into things people can use.",
   availability: "Freelancing",
   location: "Laguna, Philippines",
   email: "carljasperramos97@gmail.com",
