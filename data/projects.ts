@@ -1,62 +1,71 @@
 import { Project } from "@/types/project";
 import {
-  SiNextdotjs,
-  SiReact,
-  SiMongodb,
-  SiTailwindcss,
+  SiDrizzle,
   SiFlask,
+  SiNextdotjs,
+  SiPostgresql,
+  SiReact,
   SiSupabase,
-  SiWordpress,
+  SiTailwindcss,
+  SiTypescript,
+  SiVite,
 } from "@icons-pack/react-simple-icons";
 
 export const projects: Project[] = [
   {
-    title: "CropTrack",
-    category: "Full Stack",
+    title: "Kuryenta",
+    category: "Team project",
     description:
-      "Farmer crop management system for tracking crops, expenses, harvests, revenue, and farm activities.",
+      "Helps Filipino households track electricity use against a peso budget. Log meter readings, see what each appliance costs, plan usage to fit the month, and check if solar pays off. I built the frontend in a team of five.",
 
-    image: "/projects_img/ecom_cake.png",
-
-    tech: [
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "Tailwind", icon: SiTailwindcss },
-    ],
-
-    github: "https://github.com/zora-ao/crop-track",
-  },
-
-  {
-    title: "Guitar Shop",
-    category: "Full Stack",
-    description:
-      "Modern guitar shop website built with React, Flask, and Supabase featuring a responsive user interface.",
-
-    image: "/projects_img/laptop_reco.png",
+    image: "/projects_img/kuryenta.webp",
 
     tech: [
       { name: "React", icon: SiReact },
+      { name: "Vite", icon: SiVite },
+      { name: "Tailwind", icon: SiTailwindcss },
       { name: "Flask", icon: SiFlask },
       { name: "Supabase", icon: SiSupabase },
     ],
 
-    github: "https://github.com/zora-ao/guitar_shop",
+    github: "https://github.com/zora-ao/Kuryenta",
+    live: "https://kuryenta-101.vercel.app",
   },
 
   {
-    title: "Restaurant Website",
-    category: "WordPress",
+    title: "Pahina",
+    category: "Full Stack",
     description:
-      "Practice website created using WordPress and Elementor to improve page-building and website design skills.",
+      "School library management system with role-based accounts, a book catalog, borrow requests that move from pending to pickup to returned, and admin-only encrypted backups.",
 
-    image: "/projects_img/landing_wp.webp",
+    image: "/projects_img/pahina.webp",
 
     tech: [
-      {
-        name: "WordPress",
-        icon: SiWordpress,
-      },
+      { name: "React", icon: SiReact },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Flask", icon: SiFlask },
+      { name: "PostgreSQL", icon: SiPostgresql },
     ],
+
+    github: "https://github.com/zora-ao/library_management_system_v1",
+    live: "https://library-management-system-libra.vercel.app",
+  },
+
+  {
+    title: "A Day in a Life",
+    category: "Full Stack",
+    description:
+      "Private shared journal for small groups of friends and classmates. Members plan events, tasks, and a bucket list together, and post a photo each day to keep the group streak going.",
+
+    image: "/projects_img/a-day-in-a-life.webp",
+
+    tech: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Drizzle", icon: SiDrizzle },
+      { name: "PostgreSQL", icon: SiPostgresql },
+    ],
+
+    live: "https://a-day-in-a-life.vercel.app",
   },
 ];

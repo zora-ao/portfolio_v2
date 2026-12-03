@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { SiGithub } from "@icons-pack/react-simple-icons";
 
 import { cn } from "@/lib/utils";
 import { EASE_EXPO } from "@/lib/animations";
@@ -70,20 +71,34 @@ export default function ProjectRow({
         </ul>
       </div>
 
-      {href ? (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${project.title} on ${project.live ? "the web" : "GitHub"}`}
-          onClick={() => onHover(null)}
-          className="relative z-10 h-fit rounded-full p-1.5 text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
-      ) : (
-        <span />
-      )}
+      <div className="relative z-10 flex h-fit items-center gap-1">
+        {project.github && project.live && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} code on GitHub`}
+            title="Code on GitHub"
+            onClick={() => onHover(null)}
+            className="rounded-full p-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <SiGithub size={15} aria-hidden />
+          </a>
+        )}
+        {href && (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${project.title} on ${project.live ? "the web" : "GitHub"}`}
+            title={project.live ? "Live site" : "Code on GitHub"}
+            onClick={() => onHover(null)}
+            className="rounded-full p-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        )}
+      </div>
     </motion.div>
   );
 }
