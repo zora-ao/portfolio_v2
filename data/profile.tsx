@@ -60,12 +60,12 @@ export const socials: {
   },
   {
     label: "Instagram",
-    href: "https://instagram.com/yourusername",
+    href: "https://www.instagram.com/crldkl",
     icon: SiInstagram,
   },
   {
     label: "Facebook",
-    href: "https://facebook.com/yourusername",
+    href: "https://www.facebook.com/carljaspera.ramos",
     icon: SiFacebook,
   },
 ];
