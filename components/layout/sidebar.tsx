@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-
 import { MaskText, Reveal } from "@/components/motion/reveal";
 import SectionNav from "@/components/layout/section-nav";
 import ThemeToggle from "@/components/layout/theme-toggle";
@@ -19,15 +17,9 @@ export default function Sidebar() {
       <div>
         <Reveal>
           <p className="flex items-center gap-2.5 text-sm text-muted-foreground">
-            <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full bg-muted ring-1 ring-border">
-              <Image
-                src={profile.avatar}
-                alt={profile.name}
-                fill
-                sizes="24px"
-                priority
-                className="object-cover"
-              />
+            <span aria-hidden className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inset-0 rounded-full bg-foreground opacity-60 motion-safe:animate-ping" />
+              <span className="relative h-2 w-2 rounded-full bg-foreground" />
             </span>
             <span>
               <span className="text-foreground">{profile.availability}</span>
@@ -57,7 +49,7 @@ export default function Sidebar() {
       </div>
 
       <Reveal delay={0.75}>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-2">
           {socials.map(({ label, href, icon: Icon }) => (
             <a
               key={label}
@@ -65,7 +57,8 @@ export default function Sidebar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              title={label}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground focus-visible:border-foreground focus-visible:text-foreground focus-visible:outline-none"
             >
               <Icon className="h-4 w-4" />
             </a>
