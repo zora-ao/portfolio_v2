@@ -5,6 +5,7 @@ import AboutSection from "@/components/sections/about-section";
 import ProjectsSection from "@/components/sections/projects-section";
 import CertificatesSection from "@/components/sections/certificates-section";
 import ContactSection from "@/components/sections/contact-section";
+import OnRepeat from "@/components/music/on-repeat";
 
 import { FAVORITE_SNAPSHOT, FAVORITE_TRACK_IDS } from "@/data/music";
 import { resolveFavorites } from "@/lib/music/favorites";
@@ -22,9 +23,10 @@ export default async function Home() {
       <MobileTopBar />
 
       <main className="mx-auto max-w-6xl px-6 lg:grid lg:grid-cols-[380px_1fr] lg:gap-16 lg:px-12">
-        <Sidebar favorites={favorites} />
+        <Sidebar />
 
-        <div className="pb-24 lg:pt-8">
+        <div className="pb-24">
+          <OnRepeat tracks={favorites} />
           <AboutSection />
           <ProjectsSection />
           <CertificatesSection />

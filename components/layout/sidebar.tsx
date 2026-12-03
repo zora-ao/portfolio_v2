@@ -7,14 +7,11 @@ import { MaskText, Reveal } from "@/components/motion/reveal";
 import SectionNav from "@/components/layout/section-nav";
 import ThemeToggle from "@/components/layout/theme-toggle";
 import GameLauncher from "@/components/game/game-launcher";
-import { PreviewProvider } from "@/components/music/preview-player";
-import TrackCard from "@/components/music/track-card";
 
 import { SECTIONS, profile, socials, type SectionId } from "@/data/profile";
 import { useActiveSection } from "@/hooks/use-active-section";
-import type { Track } from "@/lib/music/schemas";
 
-export default function Sidebar({ favorites }: { favorites: Track[] }) {
+export default function Sidebar() {
   const active = useActiveSection(SECTIONS) as SectionId;
 
   return (
@@ -44,22 +41,7 @@ export default function Sidebar({ favorites }: { favorites: Track[] }) {
           <p className="mt-4 text-lg font-medium text-foreground">{profile.role}</p>
         </Reveal>
 
-        {favorites.length > 0 && (
-          <Reveal delay={0.45} className="mt-6">
-            <p className="mb-2 text-xs text-muted-foreground">On repeat</p>
-            <PreviewProvider>
-              <ul className="flex flex-col items-start gap-1.5">
-                {favorites.map((track) => (
-                  <li key={track.trackId} className="max-w-full">
-                    <TrackCard track={track} />
-                  </li>
-                ))}
-              </ul>
-            </PreviewProvider>
-          </Reveal>
-        )}
-
-        <Reveal delay={0.65} className="mt-8 hidden lg:block">
+        <Reveal delay={0.65} className="mt-10 hidden lg:block">
           <SectionNav active={active} />
         </Reveal>
       </div>
