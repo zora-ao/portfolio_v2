@@ -14,8 +14,15 @@ function preload() {
   void import("@/components/command/command-menu");
 }
 
-export default function CommandTrigger({ compact = false }: { compact?: boolean }) {
+export default function CommandTrigger({
+  variant = "field",
+  className,
+}: {
+  variant?: "field" | "icon";
+  className?: string;
+}) {
   const apple = useSyncExternalStore(noop, isApple, serverIsApple);
+  const field = variant === "field";
 
   return (
     <button
@@ -27,15 +34,21 @@ export default function CommandTrigger({ compact = false }: { compact?: boolean 
       aria-keyshortcuts="Meta+K Control+K /"
       title="Command menu"
       className={cn(
-        "flex items-center gap-1.5 rounded-full text-muted-foreground transition-colors hover:text-foreground",
-        compact ? "p-2" : "py-1 pr-1"
+        "flex items-center text-muted-foreground transition-colors hover:text-foreground",
+        field
+          ? "w-full max-w-60 gap-2.5 rounded-full border border-border py-2 pr-2 pl-3.5 text-sm hover:border-foreground/40"
+          : "rounded-full p-2",
+        className
       )}
     >
-      <Search aria-hidden className="h-4 w-4" />
-      {!compact && (
-        <kbd className="rounded border border-border px-1.5 py-0.5 font-sans text-[11px] leading-none">
-          {apple ? "⌘K" : "Ctrl K"}
-        </kbd>
+      <Search aria-hidden className="h-4 w-4 shrink-0" />
+      {field && (
+        <>
+          <span aria-hidden>Search or jump to</span>
+          <kbd className="ml-auto rounded border border-border px-1.5 py-0.5 font-sans text-[11px] leading-none">
+            {apple ? "⌘K" : "Ctrl K"}
+          </kbd>
+        </>
       )}
     </button>
   );

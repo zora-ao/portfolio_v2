@@ -40,7 +40,7 @@ export default function MobileTopBar() {
           {profile.name}
         </button>
         <div className="flex items-center">
-          <CommandTrigger compact />
+          <CommandTrigger variant="icon" />
           <SnowToggle />
           <ThemeToggle />
         </div>
