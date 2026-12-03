@@ -51,7 +51,7 @@ export default async function CertificatePage({
         href="/#certificates"
         className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
+        <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 motion-reduce:transition-none group-hover:-translate-x-1" />
         Back
       </Link>
 
@@ -72,7 +72,7 @@ export default async function CertificatePage({
           className="link-underline group mt-6 inline-flex items-center gap-1 pb-0.5 text-sm font-medium text-foreground"
         >
           View credential
-          <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <ArrowUpRight className="h-3 w-3 transition-transform duration-300 motion-reduce:transition-none group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
       </header>
 

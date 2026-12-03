@@ -215,7 +215,7 @@ export function chooseMove({
   const canWinNow = scores.some((score) => score !== null && score >= WIN_SCORE);
 
   if (difficulty === "easy" && !canWinNow && legal.length > 0 && random() < EASY_RANDOM_CHANCE) {
-    const sorted = [...legal].sort((a, b) => a - b);
+    const sorted = legal.toSorted((a, b) => a - b);
     const pick = sorted[Math.min(sorted.length - 1, Math.floor(random() * sorted.length))];
     return { column: pick, scores };
   }

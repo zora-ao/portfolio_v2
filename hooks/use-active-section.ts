@@ -38,7 +38,7 @@ export function useActiveSection(ids: readonly string[]): string {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     // Landing on /#contact scrolls before we subscribe; check once.
-    const raf = requestAnimationFrame(onScroll);
+    const raf = window.location.hash ? requestAnimationFrame(onScroll) : 0;
 
     return () => {
       cancelAnimationFrame(raf);

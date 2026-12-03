@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
+  MotionConfig,
   motion,
   useMotionValue,
   useSpring,
@@ -50,41 +51,43 @@ export default function CursorPreview({
   if (!canHover) return null;
 
   return (
-    <motion.div
-      aria-hidden
-      style={{ x: springX, y: springY }}
-      className="pointer-events-none fixed top-0 left-0 z-50"
-    >
-      <AnimatePresence>
-        {project && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            transition={{ duration: 0.3, ease: EASE_EXPO }}
-            className="relative aspect-video w-72 overflow-hidden rounded-lg border border-border bg-muted shadow-2xl"
-          >
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={project.image}
-                  alt=""
-                  fill
-                  sizes="288px"
-                  className="object-cover"
-                />
-              </motion.div>
-            </AnimatePresence>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        aria-hidden
+        style={{ x: springX, y: springY }}
+        className="pointer-events-none fixed top-0 left-0 z-50"
+      >
+        <AnimatePresence>
+          {project && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.3, ease: EASE_EXPO }}
+              className="relative aspect-video w-72 overflow-hidden rounded-lg border border-border bg-muted shadow-2xl"
+            >
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={project.title}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={project.image}
+                    alt=""
+                    fill
+                    sizes="288px"
+                    className="object-cover"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </MotionConfig>
   );
 }

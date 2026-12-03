@@ -202,7 +202,10 @@ export const AnimatedThemeToggler = ({
       }
     }
 
-    if (typeof document.startViewTransition !== "function") {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+    if (typeof document.startViewTransition !== "function" || reduceMotion) {
       applyTheme()
       return
     }

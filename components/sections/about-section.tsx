@@ -14,9 +14,9 @@ function SubHeading({ children }: { children: string }) {
 export default function AboutSection({ favorites }: { favorites: Track[] }) {
   return (
     <section id="about" className="py-16 lg:py-24">
-      <SectionHeading title="About" />
+      <SectionHeading title="About" reveal={false} />
 
-      <InView className="max-w-[62ch] space-y-5">
+      <div className="max-w-[62ch] space-y-5">
         {aboutParagraphs.map((paragraph, index) => (
           <p
             key={index}
@@ -25,7 +25,7 @@ export default function AboutSection({ favorites }: { favorites: Track[] }) {
             {paragraph}
           </p>
         ))}
-      </InView>
+      </div>
 
       <InView>
         <TopSongs tracks={favorites} />
