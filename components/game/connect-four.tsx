@@ -8,6 +8,7 @@ import {
   COLUMNS,
   DIFFICULTIES,
   ROWS,
+  WIN_SCORE,
   chooseMove,
   createBoard,
   dropDisc,
@@ -19,6 +20,13 @@ import {
   type Player,
 } from "@/lib/game/connect-four";
 import { cn } from "@/lib/utils";
+
+function scoreLabel(score: number | null | undefined): string {
+  if (score === null || score === undefined) return "–";
+  if (score >= WIN_SCORE) return "Win";
+  if (score <= -WIN_SCORE) return "Lose";
+  return String(score);
+}
 
 const STORAGE_KEY = "connect-four-record";
 const BOT_DELAY_MS = 500;
@@ -178,7 +186,7 @@ export default function ConnectFour() {
   const status = statusText({ result, turn });
 
   return (
-    <div className="mx-auto w-full max-w-[440px]">
+    <div className="mx-auto w-full max-w-110">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div role="group" aria-label="Difficulty" className="flex rounded-full border border-border p-0.5">
           {DIFFICULTIES.map((level) => (
@@ -237,7 +245,7 @@ export default function ConnectFour() {
             const score = scores?.[column];
             return (
               <span key={column} className="truncate">
-                {scores ? (score === null || score === undefined ? "–" : score) : ""}
+                {scores ? scoreLabel(score) : ""}
               </span>
             );
           })}
