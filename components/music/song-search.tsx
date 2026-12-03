@@ -7,6 +7,7 @@ import { z } from "zod";
 
 import { pickSong } from "@/actions/music-actions";
 import {
+  PickNameSchema,
   TrackSchema,
   type PickResult,
   type StoredPick,
@@ -45,7 +46,9 @@ async function fetchSearch({
   }
 }
 
-function reportFailure(result: Exclude<PickResult, { kind: "picked" }>) {
+function reportFailure(
+  result: Exclude<PickResult, { kind: "picked" } | { kind: "invalid-name" }>
+) {
   switch (result.kind) {
     case "rate-limited": {
       const minutes = Math.ceil(result.retryAfterSeconds / 60);
@@ -78,6 +81,8 @@ export default function SongSearch({
   const [search, setSearch] = useState<SearchState>({ kind: "idle" });
   const [confirmingId, setConfirmingId] = useState<number | null>(null);
   const [name, setName] = useState("");
+  const [nameInvalid, setNameInvalid] = useState(false);
+  const nameErrorId = useId();
   const [announcement, setAnnouncement] = useState("");
   const [pending, startTransition] = useTransition();
 
@@ -105,11 +110,21 @@ export default function SongSearch({
     setSearch({ kind: "idle" });
     setConfirmingId(null);
     setName("");
+    setNameInvalid(false);
   };
 
   const confirm = (track: Track) => {
+    if (!PickNameSchema.safeParse(name).success) {
+      setNameInvalid(true);
+      return;
+    }
+
     startTransition(async () => {
       const result = await pickSong({ trackId: track.trackId, name });
+      if (result.kind === "invalid-name") {
+        setNameInvalid(true);
+        return;
+      }
       if (result.kind !== "picked") {
         reportFailure(result);
         return;
@@ -216,9 +231,19 @@ export default function SongSearch({
                       value={name}
                       maxLength={24}
                       autoFocus
-                      onChange={(event) => setName(event.target.value)}
+                      aria-invalid={nameInvalid}
+                      aria-describedby={nameInvalid ? nameErrorId : undefined}
+                      onChange={(event) => {
+                        setName(event.target.value);
+                        setNameInvalid(false);
+                      }}
                       className="w-full rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 py-1 text-sm text-foreground focus-visible:border-foreground focus-visible:outline-none"
                     />
+                    {nameInvalid && (
+                      <p id={nameErrorId} className="mt-1 text-xs text-foreground">
+                        Use letters only, up to 24 characters.
+                      </p>
+                    )}
                   </div>
                   <button
                     type="submit"

@@ -21,41 +21,43 @@ const PreviewContext = createContext<PreviewControls | null>(null);
 
 export function PreviewProvider({ children }: { children: React.ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const loadedIdRef = useRef<number | null>(null);
   const [playingId, setPlayingId] = useState<number | null>(null);
 
   useEffect(() => {
     const audio = new Audio();
     audio.preload = "none";
-    const stop = () => setPlayingId(null);
-    audio.addEventListener("ended", stop);
-    audio.addEventListener("error", stop);
+    const started = () => setPlayingId(loadedIdRef.current);
+    const stopped = () => setPlayingId(null);
+    const stopEvents = ["pause", "ended", "error", "emptied"] as const;
+
+    audio.addEventListener("playing", started);
+    stopEvents.forEach((event) => audio.addEventListener(event, stopped));
     audioRef.current = audio;
 
     return () => {
       audio.pause();
-      audio.removeEventListener("ended", stop);
-      audio.removeEventListener("error", stop);
+      audio.removeEventListener("playing", started);
+      stopEvents.forEach((event) => audio.removeEventListener(event, stopped));
       audioRef.current = null;
     };
   }, []);
 
-  const toggle = useCallback(
-    (track: Track) => {
-      const audio = audioRef.current;
-      if (!audio) return;
+  const toggle = useCallback((track: Track) => {
+    const audio = audioRef.current;
+    if (!audio) return;
 
-      if (playingId === track.trackId) {
-        audio.pause();
-        setPlayingId(null);
-        return;
-      }
+    if (loadedIdRef.current === track.trackId && !audio.paused) {
+      audio.pause();
+      return;
+    }
 
+    if (loadedIdRef.current !== track.trackId) {
+      loadedIdRef.current = track.trackId;
       audio.src = track.previewUrl;
-      setPlayingId(track.trackId);
-      audio.play().catch(() => setPlayingId(null));
-    },
-    [playingId]
-  );
+    }
+    audio.play().catch(() => undefined);
+  }, []);
 
   const controls = useMemo(() => ({ playingId, toggle }), [playingId, toggle]);
 

@@ -47,20 +47,18 @@ export function parseTracks(payload: unknown): Track[] {
   return parsed.success ? parsed.data.results.flatMap(toTrack) : [];
 }
 
-const NAME_PATTERN = /^\p{L}[\p{L} '-]*$/u;
+const NAME_PATTERN = /^\p{L}[\p{L}\p{M} '-]*$/u;
 
 export const PickNameSchema = z
   .string()
   .trim()
-  .transform((name) => (name === "" ? null : name))
+  .transform((name) => (name === "" ? null : name.normalize("NFC")))
   .pipe(z.string().max(24).regex(NAME_PATTERN).nullable());
 
 export const PickInputSchema = z.object({
   trackId: z.number().int().positive(),
-  name: PickNameSchema,
+  name: z.string(),
 });
-
-export type PickInput = z.input<typeof PickInputSchema>;
 
 export const StoredPickSchema = z.object({
   track: TrackSchema,
@@ -88,4 +86,5 @@ export type PickResult =
   | { kind: "picked"; pick: StoredPick }
   | { kind: "rate-limited"; retryAfterSeconds: number }
   | { kind: "invalid" }
+  | { kind: "invalid-name" }
   | { kind: "unavailable" };

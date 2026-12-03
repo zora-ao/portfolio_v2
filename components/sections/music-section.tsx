@@ -2,7 +2,8 @@ import { SectionHeading } from "@/components/motion/reveal";
 import { PreviewProvider } from "@/components/music/preview-player";
 import TrackCard from "@/components/music/track-card";
 import VisitorPick from "@/components/music/visitor-pick";
-import { FAVORITE_TRACK_IDS } from "@/data/music";
+import { FAVORITE_SNAPSHOT, FAVORITE_TRACK_IDS } from "@/data/music";
+import { resolveFavorites } from "@/lib/music/favorites";
 import { lookupTracks } from "@/lib/music/itunes";
 
 function SubHeading({ children }: { children: string }) {
@@ -12,7 +13,11 @@ function SubHeading({ children }: { children: string }) {
 }
 
 export default async function MusicSection() {
-  const favorites = (await lookupTracks(FAVORITE_TRACK_IDS)) ?? [];
+  const favorites = resolveFavorites({
+    ids: FAVORITE_TRACK_IDS,
+    fetched: await lookupTracks(FAVORITE_TRACK_IDS),
+    snapshot: FAVORITE_SNAPSHOT,
+  });
 
   return (
     <section id="music" className="py-16 lg:py-24">
