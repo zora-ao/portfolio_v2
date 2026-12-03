@@ -45,7 +45,7 @@ export default function CommandTrigger({
       {field && (
         <>
           <span aria-hidden>Search or jump to</span>
-          <kbd className="ml-auto rounded border border-border px-1.5 py-0.5 font-sans text-[11px] leading-none">
+          <kbd className="ml-auto rounded border border-border px-1.5 py-0.5 font-sans text-[0.6875rem] leading-none">
             {apple ? "⌘K" : "Ctrl K"}
           </kbd>
         </>

@@ -127,7 +127,7 @@ export default async function CertificatePage({
                   </a>
                 )}
               </div>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1 text-base leading-relaxed text-muted-foreground">
                 {project.description}
               </p>
               <p className="mt-2 text-sm text-muted-foreground">

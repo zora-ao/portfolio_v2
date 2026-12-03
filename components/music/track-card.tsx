@@ -27,11 +27,11 @@ export default function TrackCard({ track }: { track: Track }) {
           href={track.trackUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline block truncate text-[13px] leading-tight font-medium text-foreground"
+          className="link-underline block truncate text-sm leading-tight font-medium text-foreground"
         >
           {track.title}
         </a>
-        <p className="truncate text-[11px] leading-tight text-muted-foreground">{track.artist}</p>
+        <p className="truncate text-xs leading-tight text-muted-foreground">{track.artist}</p>
       </div>
 
       <button

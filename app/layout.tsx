@@ -16,6 +16,7 @@ const grotesk = Schibsted_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
+  other: { "text-scale": "scale" },
   title: {
     default: "Carl Jasper Ramos — Full Stack Developer",
     template: "%s | Carl Jasper Ramos",

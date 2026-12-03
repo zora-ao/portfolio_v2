@@ -25,10 +25,10 @@ export default function HackathonHighlight() {
         <h3 className="text-2xl font-semibold tracking-tight text-foreground">
           {hackathon.title}
         </h3>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-base leading-relaxed text-muted-foreground">
           {hackathon.description}
         </p>
-        <p className="text-xs text-muted-foreground">{hackathon.meta}</p>
+        <p className="text-sm text-muted-foreground">{hackathon.meta}</p>
       </figcaption>
     </figure>
   );

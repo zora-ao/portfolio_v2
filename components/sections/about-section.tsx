@@ -3,7 +3,7 @@ import { aboutParagraphs, skills, stats, timeline } from "@/data/profile";
 
 function SubHeading({ children }: { children: string }) {
   return (
-    <h3 className="mb-6 text-base font-semibold text-foreground">
+    <h3 className="mb-4 text-base font-semibold text-foreground">
       {children}
     </h3>
   );
@@ -54,7 +54,7 @@ export default function AboutSection() {
               </span>
               <div>
                 <p className="font-medium text-foreground">{item.title}</p>
-                <p className="mt-1 max-w-[56ch] text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-1 max-w-[60ch] text-[0.9375rem] leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
               </div>

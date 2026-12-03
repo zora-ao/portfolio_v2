@@ -48,14 +48,14 @@ export default function ProjectRow({
             {project.category}
           </span>
           {project.award && (
-            <span className="inline-flex items-center gap-1.5 self-center rounded-full border border-border px-2.5 py-0.5 text-xs text-foreground">
+            <span className="inline-flex items-center gap-1.5 self-center rounded-full border border-border px-2.5 py-0.5 text-[0.8125rem] text-foreground">
               <Trophy aria-hidden className="h-3 w-3" />
               {project.award}
             </span>
           )}
         </div>
 
-        <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-muted-foreground">
           {project.description}
         </p>
 
