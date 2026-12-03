@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { MaskText, Reveal } from "@/components/motion/reveal";
 import SectionNav from "@/components/layout/section-nav";
 import ThemeToggle from "@/components/layout/theme-toggle";
+import GameLauncher from "@/components/game/game-launcher";
 import { PreviewProvider } from "@/components/music/preview-player";
 import TrackCard from "@/components/music/track-card";
 
@@ -88,7 +89,8 @@ export default function Sidebar({ favorites }: { favorites: Track[] }) {
             <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
 
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-3">
+            <GameLauncher />
             <ThemeToggle />
           </div>
         </div>
