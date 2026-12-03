@@ -3,13 +3,16 @@ import SectionNav from "@/components/layout/section-nav";
 import ThemeToggle from "@/components/layout/theme-toggle";
 import GameLauncher from "@/components/game/game-launcher";
 import SnowToggle from "@/components/seasonal/snow-toggle";
+import SantaHat from "@/components/seasonal/santa-hat";
+import ChristmasCountdown from "@/components/seasonal/christmas-countdown";
+import { isSnowSeason } from "@/lib/seasonal/snow";
 import MagneticLink from "@/components/motion/magnetic-link";
 
 import { profile, socials } from "@/data/profile";
 
 export default function Sidebar() {
   return (
-    <aside className="flex flex-col justify-between gap-12 pt-20 pb-8 lg:sticky lg:top-0 lg:h-screen lg:py-14">
+    <aside className="flex flex-col justify-between gap-12 pt-20 pb-8 lg:sticky lg:top-0 lg:h-screen lg:py-14 lg:[@media(max-height:760px)]:py-8">
       <div>
         <Reveal>
           <p className="flex items-center gap-2.5 text-sm text-muted-foreground">
@@ -25,12 +28,15 @@ export default function Sidebar() {
           </p>
         </Reveal>
 
-        <MaskText
-          as="h1"
-          text={profile.name}
-          delay={0.1}
-          className="mt-6 block text-5xl leading-[0.95] font-bold tracking-[-0.03em] text-foreground xl:text-6xl"
-        />
+        <div className="relative mt-6 text-5xl xl:text-6xl">
+          <SantaHat />
+          <MaskText
+            as="h1"
+            text={profile.name}
+            delay={0.1}
+            className="block leading-[0.95] font-bold tracking-[-0.03em] text-foreground"
+          />
+        </div>
 
         <Reveal delay={0.35}>
           <p className="mt-4 text-lg font-medium text-foreground">{profile.role}</p>
@@ -39,7 +45,13 @@ export default function Sidebar() {
           </p>
         </Reveal>
 
-        <Reveal delay={0.65} className="mt-10 hidden lg:block">
+        {isSnowSeason(new Date()) && (
+          <Reveal delay={0.5}>
+            <ChristmasCountdown />
+          </Reveal>
+        )}
+
+        <Reveal delay={0.65} className="mt-10 hidden lg:block [@media(max-height:760px)]:mt-6">
           <SectionNav />
         </Reveal>
       </div>

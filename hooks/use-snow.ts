@@ -46,12 +46,12 @@ export function useSnow() {
   );
   const stored = useSyncExternalStore(subscribe, readStored, () => "off");
 
-  const available = inSeason && resolvedTheme === "dark";
-  const enabled = available && resolveSnow({ inSeason, stored });
+  const enabled = resolveSnow({ inSeason, stored });
 
   return {
-    available,
+    available: inSeason,
     enabled,
+    snowing: enabled && resolvedTheme === "dark",
     toggle: () => setStored(enabled ? "off" : "on"),
   };
 }

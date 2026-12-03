@@ -21,13 +21,13 @@ function whenIdle(callback: () => void): () => void {
 }
 
 export default function SnowLayer() {
-  const { enabled } = useSnow();
+  const { snowing } = useSnow();
   const [idle, setIdle] = useState(false);
 
   useEffect(() => {
-    if (!enabled || idle) return;
+    if (!snowing || idle) return;
     return whenIdle(() => setIdle(true));
-  }, [enabled, idle]);
+  }, [snowing, idle]);
 
-  return enabled && idle ? <Snowfall /> : null;
+  return snowing && idle ? <Snowfall /> : null;
 }
