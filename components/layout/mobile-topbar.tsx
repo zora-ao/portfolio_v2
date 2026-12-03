@@ -48,7 +48,7 @@ export default function MobileTopBar() {
 
       <nav
         aria-label="Sections"
-        className="scrollbar-hide flex gap-5 overflow-x-auto px-6 pb-2"
+        className="scrollbar-hide flex gap-4 overflow-x-auto px-6 pb-2"
       >
         {SECTIONS.map((id) => {
           const isActive = id === active;

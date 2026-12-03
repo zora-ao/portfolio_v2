@@ -4,6 +4,7 @@ import MobileTopBar from "@/components/layout/mobile-topbar";
 import AboutSection from "@/components/sections/about-section";
 import ProjectsSection from "@/components/sections/projects-section";
 import CertificatesSection from "@/components/sections/certificates-section";
+import MusicSection from "@/components/sections/music-section";
 import ContactSection from "@/components/sections/contact-section";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
           <AboutSection />
           <ProjectsSection />
           <CertificatesSection />
+          <MusicSection />
           <ContactSection />
         </div>
       </main>

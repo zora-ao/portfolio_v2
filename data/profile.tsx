@@ -19,6 +19,7 @@ export const SECTIONS = [
   "about",
   "projects",
   "certificates",
+  "music",
   "contact",
 ] as const;
 
