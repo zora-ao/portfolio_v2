@@ -11,7 +11,7 @@ function SubHeading({ children }: { children: string }) {
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-16 lg:py-24">
+    <section id="about" className="py-16 lg:pt-6 lg:pb-24">
       <Settle delay={0.25}>
         <SectionHeading title="About" reveal={false} />
       </Settle>
