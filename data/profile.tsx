@@ -32,6 +32,7 @@ export const profile = {
   availability: "Freelancing",
   location: "Laguna, Philippines",
   email: "carljasperramos97@gmail.com",
+  url: "https://just-carl.vercel.app",
 } as const;
 
 export function LinkedInIcon({ className }: { className?: string }) {
@@ -78,7 +79,7 @@ export const aboutParagraphs = [
 
 export const stats = [
   { value: "4+", label: "freeCodeCamp certificates" },
-  { value: "5+", label: "personal projects" },
+  { value: "7", label: "web apps deployed" },
   { value: "2025", label: "started Computer Science" },
 ];
 
@@ -102,10 +103,21 @@ export const timeline = [
       "Created projects using React, Next.js, Flask, MongoDB, Supabase, and PostgreSQL.",
   },
   {
-    year: "Future",
-    title: "Aspiring Software Engineer",
+    year: "2026",
+    title: "Built Pahina",
     description:
-      "Continuing to learn modern technologies and build impactful applications.",
+      "A school library management system with role-based accounts, borrow requests, and encrypted backups, built with React, TypeScript, Flask, and PostgreSQL.",
+  },
+  {
+    year: "2026",
+    title: "Frontend on Kuryenta",
+    description:
+      "Built the frontend in a team of five for an app that helps Filipino households plan their electricity use against a budget.",
+  },
+  {
+    year: "Now",
+    title: "Freelancing",
+    description: "Building websites and web apps for clients.",
   },
 ];
 

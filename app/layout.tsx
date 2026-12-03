@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import SnowLayer from "@/components/seasonal/snow-layer";
+import { profile } from "@/data/profile";
 
 const grotesk = Schibsted_Grotesk({
   variable: "--font-grotesk",
@@ -12,6 +13,7 @@ const grotesk = Schibsted_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.url),
   title: {
     default: "Carl Jasper Ramos — Full Stack Developer",
     template: "%s | Carl Jasper Ramos",
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
     siteName: "Carl Jasper Ramos",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Carl Jasper Ramos — Full Stack Developer",
     description:
       "Computer Science student building modern full stack web applications.",
