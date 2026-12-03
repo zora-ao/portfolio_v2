@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import SnowLayer from "@/components/seasonal/snow-layer";
+import StringLights from "@/components/seasonal/string-lights";
 import { profile } from "@/data/profile";
 
 const grotesk = Schibsted_Grotesk({
@@ -69,6 +70,7 @@ export default function RootLayout({
       <body className="min-h-screen">
         <Toaster />
         <ThemeProvider>
+          <StringLights />
           {children}
           <SnowLayer />
         </ThemeProvider>

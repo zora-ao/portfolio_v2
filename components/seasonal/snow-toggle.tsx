@@ -14,7 +14,8 @@ export default function SnowToggle() {
       type="button"
       onClick={toggle}
       aria-pressed={enabled}
-      aria-label={enabled ? "Turn snow off" : "Turn snow on"}
+      aria-label={enabled ? "Turn seasonal effects off" : "Turn seasonal effects on"}
+      title={enabled ? "Turn seasonal effects off" : "Turn seasonal effects on"}
       className={cn(
         "rounded-full p-2 transition-colors hover:text-foreground",
         enabled ? "text-foreground" : "text-muted-foreground"
