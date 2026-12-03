@@ -7,6 +7,7 @@ import { MaskText, Reveal } from "@/components/motion/reveal";
 import SectionNav from "@/components/layout/section-nav";
 import ThemeToggle from "@/components/layout/theme-toggle";
 import GameLauncher from "@/components/game/game-launcher";
+import SnowToggle from "@/components/seasonal/snow-toggle";
 
 import { SECTIONS, profile, socials, type SectionId } from "@/data/profile";
 import { useActiveSection } from "@/hooks/use-active-section";
@@ -76,7 +77,10 @@ export default function Sidebar() {
 
           <div className="ml-auto flex items-center gap-3">
             <GameLauncher />
-            <ThemeToggle />
+            <div className="flex items-center">
+              <SnowToggle />
+              <ThemeToggle />
+            </div>
           </div>
         </div>
       </Reveal>

@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import SnowLayer from "@/components/seasonal/snow-layer";
 
 const grotesk = Schibsted_Grotesk({
   variable: "--font-grotesk",
@@ -67,6 +68,7 @@ export default function RootLayout({
         <Toaster />
         <ThemeProvider>
           {children}
+          <SnowLayer />
         </ThemeProvider>
       </body>
     </html>

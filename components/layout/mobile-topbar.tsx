@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 import ThemeToggle from "@/components/layout/theme-toggle";
+import SnowToggle from "@/components/seasonal/snow-toggle";
 import { LABELS, scrollToSection } from "@/components/layout/section-nav";
 import { EASE_EXPO } from "@/lib/animations";
 import { cn } from "@/lib/utils";
@@ -39,7 +40,10 @@ export default function MobileTopBar() {
         >
           {profile.name}
         </button>
-        <ThemeToggle />
+        <div className="flex items-center">
+          <SnowToggle />
+          <ThemeToggle />
+        </div>
       </div>
 
       <nav
