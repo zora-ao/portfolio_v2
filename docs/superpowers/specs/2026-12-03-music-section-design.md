@@ -127,9 +127,15 @@ If the Redis environment variables are missing, the slot shows "No visitor pick 
 - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, read through `Redis.fromEnv()`.
 - Carl creates the Upstash database himself and adds the two variables to `.env.local` and to the host.
 
-## Open
+### Carl's songs
 
-- Carl's three songs: title and artist for each, to resolve into iTunes track ids.
+| Song | Artist | Album | iTunes track id |
+|------|--------|-------|-----------------|
+| Happiness | Rex Orange County | Apricot Princess | 1282018850 |
+| Loose | Daniel Caesar | Freudian | 1799080780 |
+| Moment of Truth | FM Static | Critically Ashamed | 716182401 |
+
+All three are `notExplicit` and have a preview URL, checked on 2026-12-03.
 
 ## Left to the builder
 
