@@ -43,4 +43,3 @@ next-env.d.ts
 # agent workspaces
 .worktrees/
 .superpowers/
-!.env.example

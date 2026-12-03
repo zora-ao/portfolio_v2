@@ -19,7 +19,6 @@ export const SECTIONS = [
   "about",
   "projects",
   "certificates",
-  "music",
   "contact",
 ] as const;
 
@@ -28,11 +27,6 @@ export type SectionId = (typeof SECTIONS)[number];
 export const profile = {
   name: "Carl Jasper Ramos",
   role: "Aspiring Full Stack Developer",
-  bio: "Computer Science student building modern web applications with Next.js, React, and cloud databases.",
-  quote: {
-    text: "Pain is inevitable. Suffering is optional.",
-    author: "Haruki Murakami",
-  },
   avatar: "/profile.png",
   email: "carljasperramos97@gmail.com",
   resume: "/resume.pdf",

@@ -11,13 +11,13 @@ export default function TrackCard({ track }: { track: Track }) {
   const playing = playingId === track.trackId;
 
   return (
-    <div className="inline-flex max-w-full items-center gap-3 rounded-full border border-border py-1.5 pr-1.5 pl-1.5 transition-colors hover:border-foreground/40">
-      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-muted">
+    <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-border p-1 transition-colors hover:border-foreground/40">
+      <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full bg-muted">
         <Image
           src={track.artworkUrl}
           alt=""
           fill
-          sizes="40px"
+          sizes="32px"
           className="object-cover"
         />
       </div>
@@ -27,11 +27,11 @@ export default function TrackCard({ track }: { track: Track }) {
           href={track.trackUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline block truncate text-sm font-medium text-foreground"
+          className="link-underline block truncate text-[13px] leading-tight font-medium text-foreground"
         >
           {track.title}
         </a>
-        <p className="truncate text-xs text-muted-foreground">{track.artist}</p>
+        <p className="truncate text-[11px] leading-tight text-muted-foreground">{track.artist}</p>
       </div>
 
       <button
@@ -43,7 +43,7 @@ export default function TrackCard({ track }: { track: Track }) {
             ? `Pause preview of ${track.title}`
             : `Play preview of ${track.title} by ${track.artist}`
         }
-        className="ml-1 shrink-0 rounded-full bg-foreground p-2 text-background transition-opacity hover:opacity-80"
+        className="ml-1 shrink-0 rounded-full bg-foreground p-1.5 text-background transition-opacity hover:opacity-80"
       >
         {playing ? (
           <Pause aria-hidden className="h-3 w-3" />

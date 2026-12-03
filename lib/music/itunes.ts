@@ -1,6 +1,6 @@
 import "server-only";
 
-import { lookupUrl, searchUrl } from "@/lib/music/itunes-url";
+import { lookupUrl } from "@/lib/music/itunes-url";
 import { parseTracks, type Track } from "@/lib/music/schemas";
 
 const TIMEOUT_MS = 5_000;
@@ -34,8 +34,4 @@ export async function lookupTracks(
   if (!tracks) return null;
 
   return ids.flatMap((id) => tracks.filter((track) => track.trackId === id));
-}
-
-export function searchTracks(term: string): Promise<Track[] | null> {
-  return fetchTracks({ url: searchUrl(term), init: { cache: "no-store" } });
 }

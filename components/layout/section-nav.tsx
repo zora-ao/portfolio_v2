@@ -10,7 +10,6 @@ export const LABELS: Record<SectionId, string> = {
   about: "About",
   projects: "Projects",
   certificates: "Certificates",
-  music: "Music",
   contact: "Contact",
 };
 
