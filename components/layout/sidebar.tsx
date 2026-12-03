@@ -2,11 +2,13 @@ import { MaskText, Reveal } from "@/components/motion/reveal";
 import SectionNav from "@/components/layout/section-nav";
 import ThemeToggle from "@/components/layout/theme-toggle";
 import GameLauncher from "@/components/game/game-launcher";
+import CommandTrigger from "@/components/command/command-trigger";
 import SnowToggle from "@/components/seasonal/snow-toggle";
 import SantaHat from "@/components/seasonal/santa-hat";
 import ChristmasCountdown from "@/components/seasonal/christmas-countdown";
 import { isSnowSeason } from "@/lib/seasonal/snow";
 import MagneticLink from "@/components/motion/magnetic-link";
+import ReactiveName from "@/components/motion/reactive-name";
 
 import { profile, socials } from "@/data/profile";
 
@@ -28,15 +30,16 @@ export default function Sidebar() {
           </p>
         </Reveal>
 
-        <div className="relative mt-6 text-5xl xl:text-6xl">
+        <ReactiveName className="relative mt-6 w-fit text-5xl xl:text-6xl">
           <SantaHat />
           <MaskText
             as="h1"
             text={profile.name}
             delay={0.1}
+            splitLetters
             className="block leading-[0.95] font-bold tracking-[-0.03em] text-foreground"
           />
-        </div>
+        </ReactiveName>
 
         <Reveal delay={0.35}>
           <p className="mt-4 text-lg font-medium text-foreground">{profile.role}</p>
@@ -65,6 +68,7 @@ export default function Sidebar() {
           ))}
 
           <div className="ml-auto flex items-center gap-3">
+            <CommandTrigger />
             <GameLauncher />
             <div className="flex items-center">
               <SnowToggle />
