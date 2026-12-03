@@ -37,13 +37,7 @@ function Slot({ slot }: { slot: SlotState }) {
   switch (slot.kind) {
     case "loading":
       return (
-        <div aria-hidden className="flex gap-4">
-          <div className="h-16 w-16 rounded-lg bg-muted" />
-          <div className="flex-1 space-y-2 pt-1">
-            <div className="h-4 w-40 rounded bg-muted" />
-            <div className="h-3 w-24 rounded bg-muted" />
-          </div>
-        </div>
+        <div aria-hidden className="h-[54px] w-64 rounded-full bg-muted" />
       );
     case "empty":
       return (
@@ -67,11 +61,10 @@ function Slot({ slot }: { slot: SlotState }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE_EXPO }}
         >
-          <TrackCard track={pick.track} size="sm">
-            <p className="mt-1 text-sm text-muted-foreground">
-              Picked by {pick.name ?? "a visitor"}, {ago}
-            </p>
-          </TrackCard>
+          <TrackCard track={pick.track} />
+          <p className="mt-2 pl-1 text-xs text-muted-foreground">
+            Picked by {pick.name ?? "a visitor"}, {ago}
+          </p>
         </motion.div>
       );
     }

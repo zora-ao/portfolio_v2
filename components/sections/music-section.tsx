@@ -26,10 +26,10 @@ export default async function MusicSection() {
       <PreviewProvider>
         <SubHeading>On repeat</SubHeading>
         {favorites.length > 0 ? (
-          <ul className="grid gap-8 sm:grid-cols-3 sm:gap-6">
+          <ul className="flex flex-wrap gap-3">
             {favorites.map((track) => (
-              <li key={track.trackId}>
-                <TrackCard track={track} size="lg" />
+              <li key={track.trackId} className="max-w-full">
+                <TrackCard track={track} />
               </li>
             ))}
           </ul>
