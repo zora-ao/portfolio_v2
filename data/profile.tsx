@@ -30,6 +30,8 @@ export const profile = {
   tagline:
     "Computer Science student building full-stack web apps with Next.js, Flask, and PostgreSQL. I like turning ideas into things people can use.",
   avatar: "/profile.png",
+  availability: "Freelancing",
+  location: "Laguna, Philippines",
   email: "carljasperramos97@gmail.com",
 } as const;
 

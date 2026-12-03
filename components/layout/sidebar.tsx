@@ -18,23 +18,30 @@ export default function Sidebar() {
     <aside className="flex flex-col justify-between gap-12 pt-20 pb-8 lg:sticky lg:top-0 lg:h-screen lg:py-14">
       <div>
         <Reveal>
-          <div className="relative h-14 w-14 overflow-hidden rounded-full bg-muted">
-            <Image
-              src={profile.avatar}
-              alt={profile.name}
-              fill
-              sizes="56px"
-              priority
-              className="object-cover"
-            />
-          </div>
+          <p className="flex items-center gap-2.5 text-sm text-muted-foreground">
+            <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full bg-muted ring-1 ring-border">
+              <Image
+                src={profile.avatar}
+                alt={profile.name}
+                fill
+                sizes="24px"
+                priority
+                className="object-cover"
+              />
+            </span>
+            <span>
+              <span className="text-foreground">{profile.availability}</span>
+              <span aria-hidden className="mx-1.5">·</span>
+              {profile.location}
+            </span>
+          </p>
         </Reveal>
 
         <MaskText
           as="h1"
           text={profile.name}
           delay={0.1}
-          className="mt-8 block text-5xl leading-[0.95] font-bold tracking-[-0.03em] text-foreground xl:text-6xl"
+          className="mt-6 block text-5xl leading-[0.95] font-bold tracking-[-0.03em] text-foreground xl:text-6xl"
         />
 
         <Reveal delay={0.35}>
