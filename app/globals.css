@@ -689,6 +689,38 @@
 }
 
 /* ============================================
+   CERTIFICATE SWITCHER & FORCED COLORS
+   Uses [aria-current="page"] as the CSS hook
+   with accessible contrast and Forced Colors
+   fallbacks.
+   ============================================ */
+
+.cert-pill[aria-current="page"] {
+  border-color: var(--foreground);
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+@media (prefers-contrast: more) {
+  .cert-pill,
+  .cert-nav-card {
+    border-color: var(--foreground);
+  }
+}
+
+@media (forced-colors: active) {
+  .cert-pill,
+  .cert-nav-card {
+    border: 1px solid CanvasText;
+  }
+
+  .cert-pill[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================
    VIEW TRANSITIONS
    ============================================ */
 
