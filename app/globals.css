@@ -202,7 +202,28 @@
 
   html {
     scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+    scrollbar-color: var(--border-strong) var(--background);
     @apply font-sans;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    html {
+      scrollbar-width: auto;
+    }
+
+    html::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    html::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+    }
+
+    html::-webkit-scrollbar-track {
+      background: var(--background);
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -235,6 +256,7 @@
 
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -290,6 +312,76 @@
 
   @media (prefers-reduced-motion: no-preference) {
     animation: eq-bounce 0.9s ease-in-out infinite;
+  }
+}
+
+/* ============================================
+   GRAMOPHONE & SPINNING VINYL RECORD
+   Uses individual `rotate` / `scale` / `opacity`
+   on the compositor, holds angle when paused,
+   and respects prefers-reduced-motion.
+   ============================================ */
+
+@keyframes vinyl-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes horn-wave {
+  0% {
+    opacity: 0;
+    scale: 0.85;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.18;
+  }
+}
+
+.vinyl-disc-spin {
+  rotate: 0deg;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: vinyl-spin 11s linear infinite;
+    animation-play-state: paused;
+  }
+}
+
+.vinyl-disc-spin[data-spinning="true"] {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-play-state: running;
+  }
+}
+
+.gramophone-arm {
+  rotate: 14deg;
+  transform-origin: 204px 150px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: rotate 550ms var(--ease-expo);
+  }
+}
+
+.gramophone-arm[data-engaged="true"] {
+  rotate: -6deg;
+}
+
+.gramophone-wave {
+  opacity: 0;
+  scale: 1;
+  transform-origin: 84px 72px;
+}
+
+.gramophone-wave[data-playing="true"] {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: horn-wave 2.2s ease-out infinite;
   }
 }
 

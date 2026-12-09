@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
@@ -16,6 +16,14 @@ export default function ThemeToggle() {
   );
 
   const theme = hydrated && resolvedTheme === "light" ? "light" : "dark";
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="color-scheme"]'
+    );
+    if (meta) meta.content = theme;
+  }, [hydrated, theme]);
 
   return (
     <AnimatedThemeToggler

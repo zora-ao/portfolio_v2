@@ -39,15 +39,17 @@ export default function ImagePreviewDialog({
             alt={shown.title ? `${shown.title} screenshot` : "Project screenshot"}
             width={1600}
             height={900}
+            priority
+            unoptimized
             sizes="(min-width: 1280px) 72rem, 92vw"
             className="w-full rounded-2xl object-contain"
           />
 
           <div className="flex items-center gap-3 rounded-full border border-border bg-background py-1.5 pr-1.5 pl-4">
             {shown.title && (
-              <h1 className="text-sm font-semibold text-foreground">
+              <h2 className="text-sm font-semibold text-foreground">
                 {shown.title}
-              </h1>
+              </h2>
             )}
             {shown.category && (
               <span className="text-xs text-muted-foreground">

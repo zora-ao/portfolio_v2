@@ -6,6 +6,7 @@ import { useActiveSection } from "@/hooks/use-active-section";
 
 export const LABELS: Record<SectionId, string> = {
   about: "About",
+  services: "Services",
   projects: "Projects",
   certificates: "Certificates",
   contact: "Contact",

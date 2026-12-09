@@ -1,10 +1,32 @@
 import { Certificate } from "@/types/certificates";
+import codechumNpc2025 from "@/public/certificates/codechum_npc_2025.png";
 import frontEndLibraries from "@/public/certificates/front_end_dev_libraries.png";
 import legacyDsaV7 from "@/public/certificates/legacy_dsa_v7.png";
 import legacyDsaV8 from "@/public/certificates/legacy_dsa_v8.png";
 import legacyResponsiveWebDesign from "@/public/certificates/legacy_responsive_web_design.png";
 
 export const certificates: Certificate[] = [
+  {
+    name: "National Programming Challenge 2025 (Season 2)",
+    slug: "codechum-national-programming-challenge-2025",
+    issuer: "CodeChum",
+    date: "2025",
+    description:
+      "Certificate of Participation for actively competing in Group Stage 3 of the CodeChum National Programming Challenge 2025, held on November 18, 25, and December 2, 2025.",
+    image: codechumNpc2025,
+    link: "https://lspu.codechum.com/certificates/20155",
+
+    skills: [
+      "Competitive Programming",
+      "Algorithms",
+      "Data Structures",
+      "Problem Solving",
+      "Timed Coding",
+    ],
+
+    projects: [],
+  },
+
   {
     name: "Legacy Responsive Web Design",
     slug: "legacy-responsive-web-design",

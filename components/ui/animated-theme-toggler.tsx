@@ -191,14 +191,23 @@ export const AnimatedThemeToggler = ({
 
     const applyTheme = () => {
       const newTheme = !isDark
-      // Always toggle the class synchronously so the View Transitions API
-      // snapshots the new theme inside the startViewTransition callback.
-      document.documentElement.classList.toggle("dark")
+      const nextValue = newTheme ? "dark" : "light"
+      // Explicitly sync the dark class and color-scheme meta so View Transitions
+      // snapshots the exact target theme without toggling twice against next-themes.
+      document.documentElement.classList.toggle("dark", newTheme)
+      const meta = document.querySelector<HTMLMetaElement>(
+        'meta[name="color-scheme"]'
+      )
+      if (meta) meta.content = nextValue
       if (isControlled) {
-        onThemeChange?.(newTheme ? "dark" : "light")
+        onThemeChange?.(nextValue)
       } else {
         setInternalIsDark(newTheme)
-        localStorage.setItem("theme", newTheme ? "dark" : "light")
+        try {
+          localStorage.setItem("theme", nextValue)
+        } catch {
+          // Ignore storage errors when site data is restricted.
+        }
       }
     }
 
@@ -234,33 +243,42 @@ export const AnimatedThemeToggler = ({
       root.style.removeProperty("--magicui-theme-vt-clip-from")
     }
 
-    const transition = document.startViewTransition(() => {
-      flushSync(applyTheme)
-    })
+    let transition: ViewTransition | undefined
+    try {
+      transition = document.startViewTransition(() => {
+        flushSync(applyTheme)
+      })
+    } catch {
+      cleanup()
+      applyTheme()
+      return
+    }
     if (typeof transition?.finished?.finally === "function") {
-      transition.finished.finally(cleanup)
+      transition.finished.catch(() => {}).finally(cleanup)
     } else {
       cleanup()
     }
 
     const ready = transition?.ready
     if (ready && typeof ready.then === "function") {
-      ready.then(() => {
-        document.documentElement.animate(
-          {
-            clipPath,
-          },
-          {
-            duration,
-            // Star: linear avoids easing overshoot that fights polygon interpolation at t→1; VT group duration is synced above.
-            // Circle: expo-out for a snappy reveal that settles quickly.
-            easing:
-              shape === "star" ? "linear" : "cubic-bezier(0.22, 1, 0.36, 1)",
-            fill: "forwards",
-            pseudoElement: "::view-transition-new(root)",
-          }
-        )
-      })
+      ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath,
+            },
+            {
+              duration,
+              // Star: linear avoids easing overshoot that fights polygon interpolation at t→1; VT group duration is synced above.
+              // Circle: expo-out for a snappy reveal that settles quickly.
+              easing:
+                shape === "star" ? "linear" : "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "forwards",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          )
+        })
+        .catch(() => {})
     }
   }, [shape, fromCenter, duration, isDark, isControlled, onThemeChange])
 

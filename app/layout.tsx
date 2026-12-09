@@ -18,39 +18,41 @@ export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   other: { "text-scale": "scale" },
   title: {
-    default: "Carl Jasper Ramos — Full Stack Developer",
+    default: "Carl Jasper Ramos — Full Stack Web Developer",
     template: "%s | Carl Jasper Ramos",
   },
   description:
-    "Portfolio of Carl Jasper Ramos, Computer Science student and full stack developer building modern web applications with Next.js, React, and cloud databases.",
+    "Freelance full stack web developer building fast, mobile friendly business websites, redesigns, and custom Next.js web applications.",
   keywords: [
     "Carl Jasper Ramos",
+    "Freelance Web Developer",
     "Full Stack Developer",
-    "Portfolio",
+    "Business Website Redesign",
     "Next.js",
     "React",
     "TypeScript",
-    "Computer Science",
+    "PostgreSQL",
   ],
   authors: [{ name: "Carl Jasper Ramos" }],
   creator: "Carl Jasper Ramos",
   openGraph: {
-    title: "Carl Jasper Ramos — Full Stack Developer",
+    title: "Carl Jasper Ramos — Full Stack Web Developer",
     description:
-      "Computer Science student building modern full stack web applications.",
+      "Fast, mobile friendly business websites and custom full stack web apps built with Next.js, TypeScript, and PostgreSQL.",
     type: "website",
     locale: "en_US",
     siteName: "Carl Jasper Ramos",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Carl Jasper Ramos — Full Stack Developer",
+    title: "Carl Jasper Ramos — Full Stack Web Developer",
     description:
-      "Computer Science student building modern full stack web applications.",
+      "Fast, mobile friendly business websites and custom full stack web apps built with Next.js, TypeScript, and PostgreSQL.",
   },
 };
 
 export const viewport: Viewport = {
+  colorScheme: "dark light",
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#000000" },
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },

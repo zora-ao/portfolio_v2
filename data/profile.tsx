@@ -14,10 +14,12 @@ import {
   SiReact,
   SiSupabase,
   SiTailwindcss,
+  SiTypescript,
 } from "@icons-pack/react-simple-icons";
 
 export const SECTIONS = [
   "about",
+  "services",
   "projects",
   "certificates",
   "contact",
@@ -27,10 +29,10 @@ export type SectionId = (typeof SECTIONS)[number];
 
 export const profile = {
   name: "Carl Jasper Ramos",
-  role: "Full Stack Developer",
+  role: "Full Stack Web Developer",
   tagline:
-    "Computer Science student building full-stack web apps with Next.js and PostgreSQL, working alongside AI coding agents. I like turning ideas into things people can use.",
-  availability: "Freelancing",
+    "I design and build fast, mobile friendly websites and custom web apps that help small businesses and startups win more customers.",
+  availability: "Available for clients",
   location: "Laguna, Philippines",
   email: "carljasperramos97@gmail.com",
   url: "https://just-carl.vercel.app",
@@ -73,65 +75,97 @@ export const socials: {
 ];
 
 export const aboutParagraphs = [
-  "I am Carl, a Computer Science student passionate about building modern web applications and continuously improving my development skills.",
-  "My primary focus is creating full-stack applications using modern JavaScript frameworks, scalable backend technologies, and cloud databases. I build with AI coding agents: I plan the work, write clear specs, and direct the agent through it, then review, test, and take ownership of every change that ships.",
-  "Currently, I am learning agentic coding workflows, such as breaking features into tasks an agent can carry out, giving it the right context, and checking its output against tests. I am also strengthening my fundamentals in Next.js, TypeScript, and backend development, because guiding an agent well depends on knowing what good code looks like.",
+  "I am Carl, a freelance full stack developer helping small businesses, founders, and local service brands turn outdated pages or rough ideas into clean, fast web applications.",
+  "I work primarily with Next.js, React, TypeScript, Tailwind CSS, and PostgreSQL, pairing modern engineering practices with AI coding workflows so projects move quickly without sacrificing code quality. I plan the architecture, review and test every change, and take full ownership of everything that ships.",
+  "Whether you need a high converting business website launched in under a week or a custom internal tool built from scratch, you get direct communication, transparent scope, and software built to last.",
 ];
 
 export const stats = [
-  { value: "4+", label: "freeCodeCamp certificates" },
-  { value: "7", label: "web apps deployed" },
-  { value: "2025", label: "started Computer Science" },
+  { value: "8+", label: "web apps & sites shipped" },
+  { value: "5 to 7d", label: "typical landing page launch" },
+  { value: "24h", label: "average client reply time" },
+];
+
+export const services = [
+  {
+    title: "Business Websites & Redesigns",
+    timeline: "5 to 7 days",
+    description:
+      "Fast, mobile friendly websites designed to turn visitors into quote requests, bookings, and phone calls. Ideal for businesses moving off outdated builders onto a custom domain.",
+    deliverables: [
+      "Custom responsive layout",
+      "Quote or booking form",
+      "SEO & speed optimization",
+    ],
+  },
+  {
+    title: "Custom Web Apps & MVPs",
+    timeline: "2 to 4 weeks",
+    description:
+      "Full stack web applications tailored to your workflow: client portals, booking tools, admin dashboards, and startup MVPs backed by PostgreSQL or Supabase.",
+    deliverables: [
+      "Role based authentication",
+      "Database & API design",
+      "Production Vercel deployment",
+    ],
+  },
+  {
+    title: "Frontend & Performance Upgrades",
+    timeline: "Flexible scope",
+    description:
+      "Turning Figma designs into clean Next.js code, fixing broken mobile layouts, speeding up sluggish pages, or supporting small agencies with reliable frontend overflow.",
+    deliverables: [
+      "Figma to React & Tailwind",
+      "Mobile & accessibility fixes",
+      "Core Web Vitals cleanup",
+    ],
+  },
 ];
 
 export const timeline = [
   {
-    year: "2024",
-    title: "Started Learning Web Development",
+    year: "Now",
+    title: "Freelance Web Developer",
     description:
-      "Learned HTML, CSS, and JavaScript and built my first websites.",
+      "Designing and building conversion focused websites, redesigns, and full stack web applications for international and local clients.",
   },
   {
-    year: "2025",
-    title: "Started Computer Science",
+    year: "2026",
+    title: "Frontend Lead on Kuryenta",
     description:
-      "Began my BS Computer Science journey and strengthened my programming fundamentals.",
-  },
-  {
-    year: "2025",
-    title: "Built Full Stack Projects",
-    description:
-      "Created projects using React, Next.js, Flask, MongoDB, Supabase, and PostgreSQL.",
+      "Built the frontend in a team of five for an app that helps households plan electricity use against a budget. Won 1st runner up at our school hackathon on SDG 7.",
   },
   {
     year: "2026",
     title: "Built Pahina",
     description:
-      "A school library management system with role-based accounts, borrow requests, and encrypted backups, built with React, TypeScript, Flask, and PostgreSQL.",
+      "A school library management system with role based accounts, borrow request workflows, and encrypted backups using React, TypeScript, Flask, and PostgreSQL.",
   },
   {
-    year: "2026",
-    title: "Frontend on Kuryenta",
+    year: "2025",
+    title: "Full Stack Applications & BS Computer Science",
     description:
-      "Built the frontend in a team of five for an app that helps Filipino households plan their electricity use against a budget. It won 1st runner-up at our school hackathon on SDG 7.",
+      "Shipped full stack apps with React, Next.js, Flask, MongoDB, Supabase, and PostgreSQL while advancing my BS Computer Science studies.",
   },
   {
-    year: "Now",
-    title: "Freelancing",
-    description: "Building websites and web apps for clients.",
+    year: "2024",
+    title: "Started Web Development",
+    description:
+      "Built my foundation in HTML, CSS, JavaScript, and responsive web interfaces.",
   },
 ];
 
 export const skills: { name: string; icon: IconType }[] = [
-  { name: "React", icon: SiReact },
   { name: "Next.js", icon: SiNextdotjs },
+  { name: "React", icon: SiReact },
+  { name: "TypeScript", icon: SiTypescript },
   { name: "JavaScript", icon: SiJavascript },
   { name: "Tailwind", icon: SiTailwindcss },
   { name: "Python", icon: SiPython },
   { name: "Flask", icon: SiFlask },
-  { name: "MongoDB", icon: SiMongodb },
   { name: "PostgreSQL", icon: SiPostgresql },
   { name: "Supabase", icon: SiSupabase },
+  { name: "MongoDB", icon: SiMongodb },
   { name: "Git", icon: SiGit },
   { name: "GitHub", icon: SiGithub },
   { name: "Claude", icon: SiClaude },

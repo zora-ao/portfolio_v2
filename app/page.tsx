@@ -2,6 +2,7 @@ import Sidebar from "@/components/layout/sidebar";
 import MobileTopBar from "@/components/layout/mobile-topbar";
 
 import AboutSection from "@/components/sections/about-section";
+import ServicesSection from "@/components/sections/services-section";
 import ProjectsSection from "@/components/sections/projects-section";
 import CertificatesSection from "@/components/sections/certificates-section";
 import ContactSection from "@/components/sections/contact-section";
@@ -27,6 +28,7 @@ export default async function Home() {
 
         <div className="pb-24 lg:pt-8">
           <AboutSection />
+          <ServicesSection />
           <ProjectsSection />
           <CertificatesSection />
           <ContactSection />

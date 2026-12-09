@@ -101,42 +101,44 @@ export default async function CertificatePage({
         </p>
       </section>
 
-      <section className="mt-16">
-        <h2 className="mb-4 text-xl font-semibold tracking-tight text-foreground">
-          Projects
-        </h2>
-        <ul className="border-b border-border">
-          {certificate.projects.map((project) => (
-            <li
-              key={project.name}
-              className="border-t border-border py-5"
-            >
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-medium text-foreground">
-                  {project.name}
-                </h3>
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${project.name}`}
-                    className="text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                )}
-              </div>
-              <p className="mt-1 text-base leading-relaxed text-muted-foreground">
-                {project.description}
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {project.technologies.join(", ")}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {certificate.projects.length > 0 && (
+        <section className="mt-16">
+          <h2 className="mb-4 text-xl font-semibold tracking-tight text-foreground">
+            Projects
+          </h2>
+          <ul className="border-b border-border">
+            {certificate.projects.map((project) => (
+              <li
+                key={project.name}
+                className="border-t border-border py-5"
+              >
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="font-medium text-foreground">
+                    {project.name}
+                  </h3>
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.name}`}
+                      className="text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+                <p className="mt-1 text-base leading-relaxed text-muted-foreground">
+                  {project.description}
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {project.technologies.join(", ")}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

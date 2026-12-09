@@ -15,13 +15,13 @@ export default function ContactSection() {
 
       <InView>
         <p className="max-w-[48ch] text-lg leading-relaxed text-muted-foreground">
-          Have a project in mind, or just want to say hello? Email me directly
-          or use the form below.
+          Have a website redesign, landing page, or web app in mind? Email me
+          directly or send a quick message below. I usually reply within 24 hours.
         </p>
 
         <a
           href={`mailto:${profile.email}`}
-          className="link-underline mt-8 inline-block pb-1 text-2xl font-semibold tracking-tight text-foreground lg:text-3xl"
+          className="link-underline mt-8 inline-block max-w-full break-all pb-1 text-xl font-semibold tracking-tight text-foreground sm:text-2xl lg:text-3xl"
         >
           {profile.email}
         </a>
