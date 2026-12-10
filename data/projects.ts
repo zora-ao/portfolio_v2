@@ -1,7 +1,9 @@
 import { Project } from "@/types/project";
+import { demos } from "@/data/ai-assistants";
 import {
   SiDrizzle,
   SiFlask,
+  SiGooglegemini,
   SiNextdotjs,
   SiPostgresql,
   SiReact,
@@ -12,6 +14,24 @@ import {
 } from "@icons-pack/react-simple-icons";
 
 export const projects: Project[] = [
+  {
+    title: "AI Booking Assistant",
+    category: "Client Demo",
+    description:
+      "One reusable AI chat and booking assistant, shown as two fictional businesses: Willow & Comb Hair Studio (US salon) and Bright Smile Dental Clinic (Philippines). It answers from each business's own services, hours and FAQ, checks real availability, books appointments, and gives staff a dashboard of the day's bookings.",
+
+    image: demos[0].image,
+
+    tech: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Gemini", icon: SiGooglegemini },
+      { name: "PostgreSQL", icon: SiPostgresql },
+    ],
+
+    live: demos.find((demo) => demo.url)?.url ?? undefined,
+  },
+
   {
     title: "Local Service Website System",
     category: "Client Concept",

@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { InView, SectionHeading } from "@/components/motion/reveal";
 import { scrollToSection } from "@/components/layout/section-nav";
@@ -38,6 +39,19 @@ export default function ServicesSection() {
                   </li>
                 ))}
               </ul>
+
+              {service.href && (
+                <Link
+                  href={service.href}
+                  className="link-underline group mt-5 inline-flex items-center gap-1 pb-0.5 text-sm font-medium text-foreground"
+                >
+                  {service.linkLabel ?? "Learn more"}
+                  <ArrowRight
+                    aria-hidden
+                    className="h-3.5 w-3.5 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-0.5"
+                  />
+                </Link>
+              )}
             </div>
           </InView>
         ))}
