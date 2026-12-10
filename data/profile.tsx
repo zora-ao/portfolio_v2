@@ -86,7 +86,27 @@ export const stats = [
   { value: "24h", label: "average client reply time" },
 ];
 
-export const services = [
+export const services: {
+  title: string;
+  timeline: string;
+  description: string;
+  deliverables: string[];
+  href?: string;
+  linkLabel?: string;
+}[] = [
+  {
+    title: "AI Chat & Booking Assistants",
+    timeline: "First setup free",
+    description:
+      "An assistant on your website that answers customers from your own services, hours and FAQ, checks real availability, and books appointments day or night. Questions it cannot answer go straight to you.",
+    deliverables: [
+      "24/7 answers & bookings",
+      "Staff bookings dashboard",
+      "Hand off to you when needed",
+    ],
+    href: "/ai-assistants",
+    linkLabel: "See how it works & try the demos",
+  },
   {
     title: "Business Websites & Redesigns",
     timeline: "5 to 7 days",
