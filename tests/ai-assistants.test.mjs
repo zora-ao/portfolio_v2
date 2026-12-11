@@ -14,11 +14,16 @@ test("the page lives at /ai-assistants", () => {
   assert.equal(AI_PAGE_PATH, "/ai-assistants");
 });
 
-test("there is one salon demo and one dental demo", () => {
+test("the only demo is the hair salon", () => {
   assert.deepEqual(
-    demos.map((demo) => demo.kind).sort(),
-    ["Dental clinic", "Hair salon"]
+    demos.map((demo) => demo.kind),
+    ["Hair salon"]
   );
+});
+
+test("no dental or health business appears anywhere on the page", () => {
+  const text = JSON.stringify({ demos, steps, offer, pageCopy });
+  assert.doesNotMatch(text, /dental|dentist|clinic|bright smile|patient/i);
 });
 
 test("every demo url is either missing or https", () => {

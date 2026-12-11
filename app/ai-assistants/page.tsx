@@ -10,7 +10,7 @@ import { profile } from "@/data/profile";
 export const metadata: Metadata = {
   title: "AI Chat & Booking Assistants",
   description:
-    "AI assistants for small businesses that answer customers and book appointments around the clock. Try the live salon and dental demos.",
+    "AI assistants for small businesses that answer customers and book appointments around the clock. Try the live salon demo.",
   alternates: { canonical: "/ai-assistants" },
 };
 
@@ -60,7 +60,7 @@ export default function AiAssistantsPage() {
           {pageCopy.demosIntro}
         </p>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+        <div className={`mt-8 grid gap-6 ${demos.length > 1 ? "sm:grid-cols-2" : ""}`}>
           {demos.map((demo) => {
             const link = demoLink(demo);
             return (
@@ -71,7 +71,7 @@ export default function AiAssistantsPage() {
                       src={demo.image}
                       alt={`Home page of the ${demo.name} demo`}
                       fill
-                      sizes="(min-width: 640px) 430px, 100vw"
+                      sizes={demos.length > 1 ? "(min-width: 640px) 430px, 100vw" : "(min-width: 896px) 832px, 100vw"}
                       className="object-cover object-top"
                     />
                   </div>
