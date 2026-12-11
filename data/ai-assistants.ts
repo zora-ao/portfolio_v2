@@ -41,7 +41,7 @@ export const demos: Demo[] = [
       "Pick a stylist or take whoever is free",
       "Staff dashboard for the day's bookings",
     ],
-    url: null,
+    url: "https://willow-and-comb-demo.vercel.app",
     image: "/projects_img/willow-and-comb.webp",
   },
 ];
