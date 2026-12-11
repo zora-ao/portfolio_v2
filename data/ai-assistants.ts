@@ -22,10 +22,10 @@ export const pageCopy = {
     "Customers message at midnight, during your busiest hour, or while you are with someone else. Your assistant replies straight away from your own services, hours and FAQ, checks real availability, and books the appointment. Anything it cannot answer goes to you.",
   demosTitle: "Try a live demo",
   demosIntro:
-    "Both demos are working sites. Ask the assistant a question, book a slot, then see it land on the staff dashboard.",
+    "The demo is a working site. Ask the assistant a question, book a slot, then see it land on the staff dashboard.",
   stepsTitle: "How it works",
   fictionalNote:
-    "Willow & Comb Hair Studio and Bright Smile Dental Clinic are fictional businesses made for these demos. Their names, people and contact details are not real.",
+    "Willow & Comb Hair Studio is a fictional business made for this demo. Its name, people and contact details are not real.",
 } as const;
 
 export const demos: Demo[] = [
@@ -41,23 +41,8 @@ export const demos: Demo[] = [
       "Pick a stylist or take whoever is free",
       "Staff dashboard for the day's bookings",
     ],
-    url: null,
+    url: "https://willow-and-comb-demo.vercel.app",
     image: "/projects_img/willow-and-comb.webp",
-  },
-  {
-    id: "bright-smile",
-    name: "Bright Smile Dental Clinic",
-    kind: "Dental clinic",
-    country: "Philippines",
-    blurb:
-      "A clinic site where the assistant explains treatments, answers in English or Taglish, and books checkups.",
-    highlights: [
-      "Answers in English or Taglish",
-      "Checks real open slots before booking",
-      "Hands tricky questions to the clinic",
-    ],
-    url: null,
-    image: "/projects_img/bright-smile.webp",
   },
 ];
 

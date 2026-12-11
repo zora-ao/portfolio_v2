@@ -18,7 +18,7 @@ export const projects: Project[] = [
     title: "AI Booking Assistant",
     category: "Client Demo",
     description:
-      "One reusable AI chat and booking assistant, shown as two fictional businesses: Willow & Comb Hair Studio (US salon) and Bright Smile Dental Clinic (Philippines). It answers from each business's own services, hours and FAQ, checks real availability, books appointments, and gives staff a dashboard of the day's bookings.",
+      "A reusable AI chat and booking assistant, shown as Willow & Comb Hair Studio, a fictional US salon. It answers from the business's own services, hours and FAQ, checks real availability, books appointments, and gives staff a dashboard of the day's bookings.",
 
     image: demos[0].image,
 
