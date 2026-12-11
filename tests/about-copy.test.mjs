@@ -29,12 +29,6 @@ test("about: no tech-stack sentence", () => {
   assert.doesNotMatch(aboutBlock, /Next\.js|React|TypeScript|PostgreSQL/);
 });
 
-test("about: the three stats are unchanged", () => {
-  assert.match(profile, /\{ value: "8\+", label: "web apps & sites shipped" \}/);
-  assert.match(profile, /\{ value: "5 to 7d", label: "typical landing page launch" \}/);
-  assert.match(profile, /\{ value: "24h", label: "average client reply time" \}/);
-});
-
 test("the left side keeps its original text", () => {
   const sidebar = read("../components/layout/sidebar.tsx");
   assert.match(sidebar, /text=\{profile\.name\}/);

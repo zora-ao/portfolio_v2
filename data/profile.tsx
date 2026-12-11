@@ -80,9 +80,9 @@ export const aboutParagraphs = [
 ];
 
 export const stats = [
-  { value: "8+", label: "web apps & sites shipped" },
-  { value: "5 to 7d", label: "typical landing page launch" },
-  { value: "24h", label: "average client reply time" },
+  { to: 8, suffix: "+", label: "web apps & sites shipped" },
+  { to: 7, suffix: "d", label: "to launch a landing page" },
+  { to: 24, suffix: "h", label: "average client reply time" },
 ];
 
 export const services: {
