@@ -13,7 +13,7 @@ export default function AboutSection() {
   return (
     <section id="about" className="py-16 lg:pt-6 lg:pb-24">
       <Settle delay={0.25}>
-        <SectionHeading title="About" reveal={false} />
+        <SectionHeading title="Hi, I'm Carl" reveal={false} />
       </Settle>
 
       <div className="max-w-[62ch] space-y-5">
