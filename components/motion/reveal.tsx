@@ -104,7 +104,7 @@ export function SectionHeading({
   return (
     <h2
       className={cn(
-        reveal && "in-view",
+        reveal && "in-view heading-wipe",
         "mb-6 text-2xl font-semibold tracking-tight text-foreground",
         className
       )}

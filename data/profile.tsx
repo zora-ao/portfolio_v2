@@ -75,15 +75,14 @@ export const socials: {
 ];
 
 export const aboutParagraphs = [
-  "I am Carl, a freelance full stack developer helping small businesses, founders, and local service brands turn outdated pages or rough ideas into clean, fast web applications.",
-  "I work primarily with Next.js, React, TypeScript, Tailwind CSS, and PostgreSQL, pairing modern engineering practices with AI coding workflows so projects move quickly without sacrificing code quality. I plan the architecture, review and test every change, and take full ownership of everything that ships.",
-  "Whether you need a high converting business website launched in under a week or a custom internal tool built from scratch, you get direct communication, transparent scope, and software built to last.",
+  "I build websites for home service businesses like cleaning companies, landscapers, plumbers and detailers. Most sites I see look fine but lose customers, because there's no easy way to ask for a quote or the reply comes too late.",
+  "I fix that with a fast, mobile-friendly site and a quote form that answers every request right away, even after hours. You get a free preview before you pay anything, and you talk to me directly the whole way through.",
 ];
 
 export const stats = [
-  { value: "8+", label: "web apps & sites shipped" },
-  { value: "5 to 7d", label: "typical landing page launch" },
-  { value: "24h", label: "average client reply time" },
+  { to: 8, suffix: "+", label: "web apps & sites shipped" },
+  { to: 7, suffix: "d", label: "to launch a landing page" },
+  { to: 24, suffix: "h", label: "average client reply time" },
 ];
 
 export const services: {

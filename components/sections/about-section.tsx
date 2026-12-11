@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { InView, SectionHeading, Settle } from "@/components/motion/reveal";
 import { aboutParagraphs, skills, stats, timeline } from "@/data/profile";
 
@@ -13,7 +15,7 @@ export default function AboutSection() {
   return (
     <section id="about" className="py-16 lg:pt-6 lg:pb-24">
       <Settle delay={0.25}>
-        <SectionHeading title="About" reveal={false} />
+        <SectionHeading title="Hi, I'm Carl" reveal={false} />
       </Settle>
 
       <div className="max-w-[62ch] space-y-5">
@@ -28,13 +30,27 @@ export default function AboutSection() {
 
       <InView className="mt-14">
         <dl className="grid grid-cols-3 gap-6 border-y border-border py-8">
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse">
-              <dt className="mt-2 text-sm text-muted-foreground">
+          {stats.map((stat, index) => (
+            <div
+              key={stat.label}
+              className="flex flex-col-reverse"
+              style={{ "--stat-i": index } as CSSProperties}
+            >
+              <dt className="stat-label mt-2 text-sm text-muted-foreground">
                 {stat.label}
               </dt>
               <dd className="text-4xl font-bold tracking-tight text-foreground tabular-nums">
-                {stat.value}
+                <span className="sr-only">
+                  {stat.to}
+                  {stat.suffix}
+                </span>
+                <span aria-hidden>
+                  <span
+                    className="stat-count"
+                    style={{ "--stat-to": stat.to } as CSSProperties}
+                  />
+                  {stat.suffix}
+                </span>
               </dd>
             </div>
           ))}
