@@ -81,13 +81,21 @@ export default function AboutSection() {
 
       <InView className="mt-16">
         <SubHeading>Stack</SubHeading>
-        <ul className="flex flex-wrap gap-x-6 gap-y-4">
-          {skills.map(({ name, icon: Icon }) => (
+        <ul className="flex flex-wrap gap-x-2.5 gap-y-3.5">
+          {skills.map(({ name, icon: Icon, color, lightColor }) => (
             <li
               key={name}
-              className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="keycap flex items-center gap-2.5 text-sm font-medium text-foreground"
             >
-              <Icon size={14} className="shrink-0" />
+              <Icon
+                size={18}
+                color="currentColor"
+                aria-hidden
+                className="keycap-icon shrink-0"
+                style={
+                  { "--brand": color, "--brand-light": lightColor } as CSSProperties
+                }
+              />
               {name}
             </li>
           ))}

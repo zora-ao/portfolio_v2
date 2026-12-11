@@ -159,18 +159,26 @@ export const timeline = [
   },
 ];
 
-export const skills: { name: string; icon: IconType }[] = [
+// Brand colours for the Stack keycaps. Black logos (Next.js, Flask, GitHub)
+// have no colour so they follow the theme and stay visible in dark mode.
+// Pale colours get a deeper lightColor so they stay visible on light keys.
+export const skills: {
+  name: string;
+  icon: IconType;
+  color?: string;
+  lightColor?: string;
+}[] = [
   { name: "Next.js", icon: SiNextdotjs },
-  { name: "React", icon: SiReact },
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "JavaScript", icon: SiJavascript },
-  { name: "Tailwind", icon: SiTailwindcss },
-  { name: "Python", icon: SiPython },
+  { name: "React", icon: SiReact, color: "#61DAFB", lightColor: "#087EA4" },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", lightColor: "#A88A00" },
+  { name: "Tailwind", icon: SiTailwindcss, color: "#06B6D4", lightColor: "#0891B2" },
+  { name: "Python", icon: SiPython, color: "#3776AB" },
   { name: "Flask", icon: SiFlask },
-  { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "Supabase", icon: SiSupabase },
-  { name: "MongoDB", icon: SiMongodb },
-  { name: "Git", icon: SiGit },
+  { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+  { name: "Supabase", icon: SiSupabase, color: "#3FCF8E", lightColor: "#1F9D63" },
+  { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+  { name: "Git", icon: SiGit, color: "#F05032" },
   { name: "GitHub", icon: SiGithub },
-  { name: "Claude", icon: SiClaude },
+  { name: "Claude", icon: SiClaude, color: "#D97757" },
 ];

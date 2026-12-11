@@ -829,3 +829,60 @@
     }
   }
 }
+
+/* ============================================
+   STACK KEYCAPS
+   Each tool is a raised key: a lighter top
+   face, a solid 5px bottom edge and a soft
+   drop shadow, all mixed from theme colours
+   so it works in light and dark. With a mouse
+   and motion allowed, a key presses down 3px
+   on hover; otherwise it simply stays raised.
+   ============================================ */
+
+.keycap {
+  --keycap-top: 13%;
+  --keycap-bottom: 6%;
+  margin-bottom: 5px;
+  padding: 0.55rem 0.95rem 0.6rem;
+  border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--foreground) var(--keycap-top), var(--background)),
+    color-mix(in oklab, var(--foreground) var(--keycap-bottom), var(--background))
+  );
+  box-shadow:
+    0 5px 0 color-mix(in oklab, var(--foreground) 22%, var(--background)),
+    0 10px 18px -8px color-mix(in oklab, #000 70%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 20%, transparent);
+  transition:
+    translate 0.15s ease-out,
+    box-shadow 0.15s ease-out;
+}
+
+/* Light keyboard: near-white keys, same solid edge. */
+:root:not(.dark) .keycap {
+  --keycap-top: 3%;
+  --keycap-bottom: 0%;
+}
+
+/* Brand colour per icon; pale brands switch to a deeper shade on light keys.
+   Logos without a brand colour follow the text colour. */
+.keycap-icon {
+  color: var(--brand, currentColor);
+}
+
+:root:not(.dark) .keycap-icon {
+  color: var(--brand-light, var(--brand, currentColor));
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .keycap:hover {
+    translate: 0 3px;
+    box-shadow:
+      0 2px 0 color-mix(in oklab, var(--foreground) 22%, var(--background)),
+      0 4px 8px -4px color-mix(in oklab, #000 70%, transparent),
+      inset 0 1px 0 color-mix(in oklab, var(--foreground) 20%, transparent);
+  }
+}
