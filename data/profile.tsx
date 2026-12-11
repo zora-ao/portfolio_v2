@@ -87,42 +87,57 @@ export const stats = [
 
 export const services: {
   title: string;
-  meta: string;
+  timeline: string;
   description: string;
-  includes: string[];
+  deliverables: string[];
   href?: string;
   linkLabel?: string;
 }[] = [
   {
-    title: "Quote-ready website",
-    meta: "About 7 days · free preview",
+    title: "AI Chat & Booking Assistants",
+    timeline: "First setup free",
     description:
-      "A fast website that shows what you do, where you work and what customers say, with a quote form that replies to every request right away, even after hours.",
-    includes: ["Instant-reply quote form", "Built for phones", "Your own domain"],
-  },
-  {
-    title: "AI chat & booking assistant",
-    meta: "First setup free",
-    description:
-      "An assistant on your site that answers questions about your services, prices and service area, and books jobs day or night. Anything it can't answer goes straight to you.",
-    includes: ["Answers 24/7", "Bookings dashboard", "Hands off to you"],
+      "An assistant on your website that answers customers from your own services, hours and FAQ, checks real availability, and books appointments day or night. Questions it cannot answer go straight to you.",
+    deliverables: [
+      "24/7 answers & bookings",
+      "Staff bookings dashboard",
+      "Hand off to you when needed",
+    ],
     href: "/ai-assistants",
     linkLabel: "See how it works & try the demos",
   },
-];
-
-export const serviceSteps: { title: string; body: string }[] = [
   {
-    title: "Free preview",
-    body: "Tell me about your business and I'll build a preview of your new site. You don't pay anything yet.",
+    title: "Business Websites & Redesigns",
+    timeline: "5 to 7 days",
+    description:
+      "Fast, mobile friendly websites designed to turn visitors into quote requests, bookings, and phone calls. Ideal for businesses moving off outdated builders onto a custom domain.",
+    deliverables: [
+      "Custom responsive layout",
+      "Quote or booking form",
+      "SEO & speed optimization",
+    ],
   },
   {
-    title: "Your feedback",
-    body: "We adjust it together until it feels right. You talk to me directly.",
+    title: "Custom Web Apps & MVPs",
+    timeline: "2 to 4 weeks",
+    description:
+      "Full stack web applications tailored to your workflow: client portals, booking tools, admin dashboards, and startup MVPs backed by PostgreSQL or Supabase.",
+    deliverables: [
+      "Role based authentication",
+      "Database & API design",
+      "Production Vercel deployment",
+    ],
   },
   {
-    title: "Launch",
-    body: "Your site goes live in about 7 days, ready to take quote requests.",
+    title: "Frontend & Performance Upgrades",
+    timeline: "Flexible scope",
+    description:
+      "Turning Figma designs into clean Next.js code, fixing broken mobile layouts, speeding up sluggish pages, or supporting small agencies with reliable frontend overflow.",
+    deliverables: [
+      "Figma to React & Tailwind",
+      "Mobile & accessibility fixes",
+      "Core Web Vitals cleanup",
+    ],
   },
 ];
 
@@ -159,18 +174,26 @@ export const timeline = [
   },
 ];
 
-export const skills: { name: string; icon: IconType }[] = [
+// Brand colours for the Stack keycaps. Black logos (Next.js, Flask, GitHub)
+// have no colour so they follow the theme and stay visible in dark mode.
+// Pale colours get a deeper lightColor so they stay visible on light keys.
+export const skills: {
+  name: string;
+  icon: IconType;
+  color?: string;
+  lightColor?: string;
+}[] = [
   { name: "Next.js", icon: SiNextdotjs },
-  { name: "React", icon: SiReact },
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "JavaScript", icon: SiJavascript },
-  { name: "Tailwind", icon: SiTailwindcss },
-  { name: "Python", icon: SiPython },
+  { name: "React", icon: SiReact, color: "#61DAFB", lightColor: "#087EA4" },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", lightColor: "#A88A00" },
+  { name: "Tailwind", icon: SiTailwindcss, color: "#06B6D4", lightColor: "#0891B2" },
+  { name: "Python", icon: SiPython, color: "#3776AB" },
   { name: "Flask", icon: SiFlask },
-  { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "Supabase", icon: SiSupabase },
-  { name: "MongoDB", icon: SiMongodb },
-  { name: "Git", icon: SiGit },
+  { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+  { name: "Supabase", icon: SiSupabase, color: "#3FCF8E", lightColor: "#1F9D63" },
+  { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+  { name: "Git", icon: SiGit, color: "#F05032" },
   { name: "GitHub", icon: SiGithub },
-  { name: "Claude", icon: SiClaude },
+  { name: "Claude", icon: SiClaude, color: "#D97757" },
 ];
